@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trecho Labs Drones | Help Build an Affordable US-Made Thermal Drone</title>
+<meta name="description" content="Support Trecho Labs in building an affordable, US-made thermal drone that runs on Milwaukee and DeWalt tool batteries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121821; --panel2:#18202b; --line:#243041;
+    --text:#e8edf3; --muted:#8b98a9; --accent:#ff7a1a; --accent2:#ffb067;
+    --ok:#2ecc71; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:"Space Grotesk";font-weight:700;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:26px;font-size:.95rem;color:var(--muted)}
+  .links a:hover,.links a.on{color:var(--text)}
+  @media(max-width:640px){.links{display:none}}
+
+  .btn{display:inline-block;background:var(--accent);color:#111;font-weight:600;border:none;border-radius:10px;padding:12px 22px;cursor:pointer;font-size:1rem;transition:transform .1s,background .2s;text-align:center}
+  .btn:hover{background:var(--accent2)}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--accent)}
+  .tag{display:inline-block;font-size:.8rem;color:var(--accent2);border:1px solid rgba(255,122,26,.35);padding:5px 12px;border-radius:99px;margin-bottom:18px}
+
+  /* hero */
+  .hero{padding:80px 0 70px;background:radial-gradient(ellipse 60% 50% at 30% 0%,rgba(255,122,26,.18),transparent 70%)}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+  .hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);margin-bottom:16px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{color:var(--muted);font-size:1.07rem;margin-bottom:26px;max-width:540px}
+
+  /* goal card */
+  .goal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px}
+  .goal .raised{font-family:"Space Grotesk";font-size:2.4rem;font-weight:700}
+  .goal .of{color:var(--muted);font-size:.95rem}
+  .bar{height:14px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:18px 0 10px;border:1px solid var(--line)}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .stats{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:22px}
+  .stats b{color:var(--text)}
+  .amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+  .amounts a{padding:10px 0;font-size:.95rem}
+  .goal .btn.full{width:100%}
+  .fine{font-size:.78rem;color:var(--muted);margin-top:12px;text-align:center}
+
+  section{padding:80px 0}
+  .sec-head{text-align:center;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin-bottom:10px}
+  .sec-head p{color:var(--muted);max-width:580px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:rgba(255,122,26,.45);transform:translateY(-3px)}
+  .card .ico{font-size:1.6rem;margin-bottom:12px}
+  .card h3{font-size:1.15rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.95rem}
+  .alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .alt .card{background:var(--panel2)}
+
+  /* price comparison */
+  .compare{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;max-width:860px;margin:0 auto}
+  @media(max-width:760px){.compare{grid-template-columns:1fr}.vs{justify-self:center}}
+  .pbox{border-radius:18px;padding:30px;text-align:center;border:1px solid var(--line);background:var(--panel2)}
+  .pbox .lbl{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .pbox .amt{font-family:"Space Grotesk";font-weight:700;font-size:2.4rem;margin:10px 0}
+  .pbox p{color:var(--muted);font-size:.92rem}
+  .pbox.ours{border-color:rgba(255,122,26,.55);background:linear-gradient(160deg,rgba(255,122,26,.16),rgba(255,122,26,.03))}
+  .pbox.ours .amt{color:var(--accent)}
+  .vs{align-self:center;font-family:"Space Grotesk";font-weight:700;color:var(--muted)}
+
+  /* perks */
+  .tier{display:flex;flex-direction:column}
+  .tier .amt{font-family:"Space Grotesk";font-weight:700;font-size:1.8rem;color:var(--accent);margin-bottom:4px}
+  .tier ul{list-style:none;margin:12px 0 20px;color:var(--muted);font-size:.93rem;flex:1}
+  .tier li{padding:4px 0}
+  .tier li::before{content:"✓ ";color:var(--accent)}
+  .tier.pop{border-color:rgba(255,122,26,.55)}
+  .tier .badge{align-self:flex-start;font-size:.72rem;background:var(--accent);color:#111;font-weight:600;padding:3px 9px;border-radius:99px;margin-bottom:10px}
+
+  /* builder */
+  .builder{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;max-width:900px;margin:0 auto}
+  @media(max-width:760px){.builder{grid-template-columns:1fr;text-align:center}.avatar{margin:0 auto}}
+  .avatar{width:220px;height:220px;border-radius:50%;border:3px solid var(--accent);background:var(--panel2) center/cover no-repeat;display:grid;place-items:center;font-family:"Space Grotesk";font-size:3.4rem;font-weight:700;color:var(--accent)}
+  .builder h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin:6px 0 14px}
+  .builder p{color:var(--muted);margin-bottom:12px}
+
+  /* roadmap */
+  .road{max-width:720px;margin:0 auto;position:relative;padding-left:34px}
+  .road::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .step{position:relative;padding-bottom:30px}
+  .step:last-child{padding-bottom:0}
+  .step::before{content:"";position:absolute;left:-30px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--panel2);border:2px solid var(--line)}
+  .step.done::before{background:var(--ok);border-color:var(--ok)}
+  .step.now::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 6px rgba(255,122,26,.2)}
+  .step h3{font-size:1.1rem;margin-bottom:4px}
+  .step .when{font-size:.8rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.6px}
+  .step p{color:var(--muted);font-size:.95rem}
+
+  /* money */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.split{grid-template-columns:1fr}}
+  .use div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+  .use div:last-child{border:none}
+  .use span:first-child{color:var(--muted)}
+
+  /* faq */
+  .faq{max-width:760px;margin:0 auto}
+  details{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::after{content:"+";color:var(--accent);font-size:1.2rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:10px;font-size:.95rem}
+
+  .cta{text-align:center}
+  .cta .box{background:linear-gradient(135deg,rgba(255,122,26,.15),rgba(255,122,26,.03));border:1px solid rgba(255,122,26,.35);border-radius:20px;padding:50px 24px}
+  .cta h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:10px}
+  .cta p{color:var(--muted);margin-bottom:26px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo">Trecho<span>Labs</span></a>
+    <div class="links">
+      <a href="index.html#search">Domains</a>
+      <a href="index.html#websites">Websites</a>
+      <a href="drones.html" class="on">Drones</a>
+      <a href="#perks">Perks</a>
+      <a href="#support">Support</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="tag">Help us reach the goal</div>
+      <h1>A thermal drone<br>that's <em>actually affordable.</em></h1>
+      <p>Pro thermal drones cost thousands. We're building one in the USA that costs far less, runs on the Milwaukee or DeWalt batteries already in your truck, and is made for spotting animals. Help us hit our goal and we start manufacturing.</p>
+      <a href="#support" class="btn">Support the build</a>
+      <a href="#perks" class="btn ghost" style="margin-left:8px">See supporter perks</a>
+    </div>
+
+    <div class="goal" id="support">
+      <div class="raised" id="raised">$0</div>
+      <div class="of">raised of <span id="goalAmt">$0</span> goal</div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <div class="stats">
+        <span><b id="pct">0%</b> funded</span>
+        <span><b id="backers">0</b> supporters</span>
+      </div>
+      <div class="amounts" id="amounts"></div>
+      <a class="btn full" id="donateBtn" href="#">Donate any amount</a>
+      <div class="fine">Donations support development. They aren't a purchase or a preorder, and they aren't refunded.</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What we're building</h2>
+      <p>Built to order, one at a time, by hand.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico">🔥</div><h3>Thermal camera</h3><p>See heat signatures day or night. Built for finding deer, hogs, and lost animals.</p></div>
+      <div class="card"><div class="ico">🔋</div><h3>Tool batteries</h3><p>Swap in Milwaukee or DeWalt packs. No pricey proprietary batteries.</p></div>
+      <div class="card"><div class="ico">🎮</div><h3>Custom remote</h3><p>The screen sits up high, above the thumb sticks, so your eyes stay up.</p></div>
+      <div class="card"><div class="ico">🇺🇸</div><h3>Made in the USA</h3><p>Designed and assembled here, one drone at a time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE TARGET -->
+<section class="alt" id="price">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Why it matters</h2>
+      <p>Thermal shouldn't cost as much as a used truck.</p>
+    </div>
+    <div class="compare">
+      <div class="pbox">
+        <div class="lbl">Pro thermal drones</div>
+        <div class="amt" id="proPrice"></div>
+        <p>Big-brand enterprise drones, proprietary batteries, made overseas.</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="pbox ours">
+        <div class="lbl">Trecho Labs target</div>
+        <div class="amt" id="ourPrice"></div>
+        <p>US-built, runs on the tool batteries you already own.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERKS -->
+<section id="perks">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Supporter perks</h2>
+      <p>Every level includes everything below it.</p>
+    </div>
+    <div class="grid" id="tiers"></div>
+  </div>
+</section>
+
+<!-- WHO'S BUILDING IT -->
+<section class="alt" id="builder">
+  <div class="wrap">
+    <div class="builder">
+      <div class="avatar" id="avatar"></div>
+      <div>
+        <div class="tag">Who's building it</div>
+        <h2 id="builderName"></h2>
+        <p>I spent the last three years playing professional baseball. Now I'm studying computer science and building things, and this drone is the one I'm most excited about.</p>
+        <p>I wanted a thermal drone for spotting animals, and everything good cost thousands and ran on expensive proprietary batteries. So I'm building my own here in Georgia, one at a time, and running it off the Milwaukee and DeWalt packs people already have.</p>
+        <p>Every dollar goes into parts and testing, and I'll post progress here as it happens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The plan</h2>
+      <p>Here's where things stand and what your support unlocks.</p>
+    </div>
+    <div class="road">
+      <div class="step now">
+        <div class="when">In progress</div>
+        <h3>First test drone</h3>
+        <p>Building and flying the first prototype to prove the design.</p>
+      </div>
+      <div class="step">
+        <div class="when">Next</div>
+        <h3>Thermal &amp; battery testing</h3>
+        <p>Dialing in the thermal camera, flight time on tool batteries, and the custom remote.</p>
+      </div>
+      <div class="step">
+        <div class="when">When we hit the goal</div>
+        <h3>First production run</h3>
+        <p>Parts ordered and the first drones built for customers.</p>
+      </div>
+      <div class="step">
+        <div class="when">After that</div>
+        <h3>Field charging case</h3>
+        <p>A portable case that charges drone batteries from your tool batteries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Where the money goes</h2>
+      <p>Every dollar goes into getting this drone made.</p>
+    </div>
+    <div class="split">
+      <div class="card use">
+        <div><span>Thermal cameras &amp; electronics</span><span>Parts</span></div>
+        <div><span>Frames, motors &amp; props</span><span>Parts</span></div>
+        <div><span>Remote &amp; screen hardware</span><span>Parts</span></div>
+        <div><span>Testing &amp; replacement parts</span><span>R&amp;D</span></div>
+      </div>
+      <div class="card">
+        <div class="ico">📬</div>
+        <h3>Stay in the loop</h3>
+        <p>Want updates on test flights, or to be first in line when drones are for sale? Send a message and you're on the list.</p>
+        <a class="btn ghost" id="listBtn" href="#" style="margin-top:16px">Get updates</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Questions</h2></div>
+    <div class="faq">
+      <details>
+        <summary>Is a donation a preorder?</summary>
+        <p>No. Donations help fund development and the first production run. They don't reserve or pay toward a drone. Higher supporter levels get first chance to buy when drones go on sale.</p>
+      </details>
+      <details>
+        <summary>What happens if the goal isn't reached?</summary>
+        <p id="ifNotMet"></p>
+      </details>
+      <details>
+        <summary>How do I get my supporter perk?</summary>
+        <p>After you donate, you'll be contacted at the email you used to confirm the name for the supporters wall and, for the sticker level, a mailing address.</p>
+      </details>
+      <details>
+        <summary>Which batteries will it use?</summary>
+        <p>The plan is interchangeable Milwaukee or DeWalt tool batteries, so you can use packs you already own.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="box">
+      <h2>Help put affordable thermal in the field</h2>
+      <p>Every bit gets us closer to the first production run.</p>
+      <a class="btn" id="donateBtn2" href="#">Donate now</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Trecho Labs</div>
+    <div><a href="index.html">Websites &amp; Domains</a></div>
+  </div>
+</footer>
+
+<script>
+/* ============ EDIT THESE ============ */
+
+const GOAL    = 20000; // fundraising goal in dollars
+const RAISED  = 0;     // update this as donations come in
+const BACKERS = 0;     // number of supporters
+
+// Your donation page link (Stripe Payment Link, Ko-fi, PayPal, etc.)
+// Leave it empty and the buttons will email you instead.
+const DONATE_URL = "";
+
+const CONTACT_EMAIL = "itstreyyt@gmail.com";
+
+// Quick-pick amounts shown on the donate card
+const AMOUNTS = [10, 25, 50, 100];
+
+// Price comparison text
+const PRO_PRICE_TEXT  = "$7,000+";  // US retail for a DJI Matrice 4T runs roughly $7,000 to $9,000 (Dec 2026)
+const OUR_PRICE_TEXT  = "$1,500";   // your target price
+
+// Who's building it
+const BUILDER_NAME = "Hey, I'm Trey.";
+const PHOTO_URL = "";  // put a photo file name or link here, e.g. "trey.jpg"
+
+// Supporter perks (each tier includes everything below it)
+const TIERS = [
+  { amount: 10,  name: "Supporter", perks: ["Build updates by email", "Our genuine thanks"] },
+  { amount: 25,  name: "Backer",    perks: ["Your name on the supporters wall"] },
+  { amount: 50,  name: "Crew",      perks: ["Trecho Labs drone sticker, mailed to you"], popular: true },
+  { amount: 100, name: "Founder",   perks: ["First chance to buy when drones go on sale", "Founder badge on the supporters wall"] }
+];
+
+const IF_GOAL_NOT_MET = "Your donation still goes to work. If we don't reach the goal, every dollar goes toward building and testing prototypes until we're ready for a production run. Donations aren't refunded, so please only give what you're comfortable with.";
+
+/* ==================================== */
+
+const $ = id => document.getElementById(id);
+const money = n => "$" + n.toLocaleString();
+$("yr").textContent = new Date().getFullYear();
+
+$("raised").textContent = money(RAISED);
+$("goalAmt").textContent = money(GOAL);
+$("backers").textContent = BACKERS.toLocaleString();
+const pct = GOAL > 0 ? Math.min(100, Math.round(RAISED / GOAL * 100)) : 0;
+$("pct").textContent = pct + "%";
+requestAnimationFrame(() => setTimeout(() => $("fill").style.width = Math.max(pct, 2) + "%", 150));
+$("ifNotMet").textContent = IF_GOAL_NOT_MET;
+
+$("proPrice").textContent = PRO_PRICE_TEXT;
+$("ourPrice").textContent = OUR_PRICE_TEXT;
+
+$("builderName").textContent = BUILDER_NAME;
+if (PHOTO_URL){ $("avatar").style.backgroundImage = `url("${PHOTO_URL}")`; }
+else { $("avatar").textContent = "TJ"; }
+
+function donateLink(amount){
+  if (DONATE_URL) return DONATE_URL;
+  const subj = "Drone donation" + (amount ? " - $" + amount : "");
+  return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subj);
+}
+const ext = DONATE_URL ? ' target="_blank" rel="noopener"' : "";
+
+$("amounts").innerHTML = AMOUNTS
+  .map(a => `<a class="btn ghost" href="${donateLink(a)}"${ext}>$${a}</a>`).join("");
+["donateBtn", "donateBtn2"].forEach(id => {
+  $(id).href = donateLink();
+  if (DONATE_URL){ $(id).target = "_blank"; $(id).rel = "noopener"; }
+});
+
+$("tiers").innerHTML = TIERS.map(t => `
+  <div class="card tier${t.popular ? " pop" : ""}">
+    ${t.popular ? '<span class="badge">Most popular</span>' : ""}
+    <div class="amt">$${t.amount}</div>
+    <h3>${t.name}</h3>
+    <ul>${t.perks.map(p => `<li>${p}</li>`).join("")}</ul>
+    <a class="btn${t.popular ? "" : " ghost"}" href="${donateLink(t.amount)}"${ext}>Give $${t.amount}</a>
+  </div>`).join("");
+
+$("listBtn").href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Drone updates");
+</script>
+</body>
+</html>
