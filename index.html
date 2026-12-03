@@ -110,6 +110,7 @@
       <a href="#search">Domains</a>
       <a href="#websites">Websites</a>
       <a href="drones.html">Drones</a>
+      <a href="start.html">Start a site</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
@@ -165,7 +166,7 @@
     </div>
     <div class="grid steps">
       <div class="card"><h3>Pick a domain</h3><p>Search above and grab the name you want.</p></div>
-      <div class="card"><h3>Tell us about you</h3><p>What you do, who you serve, and the look you like.</p></div>
+      <div class="card"><h3>Tell us about you</h3><p>Fill out our <a href="start.html" style="color:var(--accent)">quick website form</a>: what you do, who you serve, and the look you like.</p></div>
       <div class="card"><h3>Go live</h3><p>We build it, you approve it, and it's on the web.</p></div>
     </div>
   </div>
@@ -194,8 +195,9 @@
   <div class="wrap">
     <div class="box">
       <h2>Ready to get online?</h2>
-      <p>Send a message with your business name and what you need. You'll hear back quickly.</p>
-      <a class="btn" id="contactBtn" href="#">Email Trecho Labs</a>
+      <p>Tell us what you want and we'll take it from there. Takes about five minutes.</p>
+      <a class="btn" href="start.html">Start your website</a>
+      <a class="btn ghost" id="contactBtn" href="#" style="margin-left:8px">Email instead</a>
     </div>
   </div>
 </section>
@@ -286,13 +288,11 @@ function fillRow(domain, state){
   if (state === "available"){
     status.className = "status ok";
     status.textContent = "Available";
-    const mail = "mailto:" + CONTACT_EMAIL + "?subject=" +
-      encodeURIComponent("I want " + domain) + "&body=" +
-      encodeURIComponent("Hi, I'd like to get " + domain + (priceText ? " (" + priceText + "/yr)" : "") + ".");
+    const startLink = "start.html?domain=" + encodeURIComponent(domain);
     right.innerHTML = (priceText
       ? `<div class="price">${priceText}<small>/yr</small></div>`
       : `<div class="price"><small>Ask for price</small></div>`) +
-      `<a class="btn" href="${mail}">Get it</a>`;
+      `<a class="btn" href="${startLink}">Get it</a>`;
   } else if (state === "taken"){
     status.className = "status bad";
     status.textContent = "Taken";

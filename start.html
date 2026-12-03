@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start Your Website | Trecho Labs</title>
+<meta name="description" content="Tell Trecho Labs what you want your website to look like and do. Takes about five minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121821; --panel2:#18202b; --line:#243041;
+    --text:#e8edf3; --muted:#8b98a9; --accent:#ff7a1a; --accent2:#ffb067;
+    --ok:#2ecc71; --bad:#ff5c5c; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{max-width:1100px;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:"Space Grotesk";font-weight:700;font-size:1.25rem;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:26px;font-size:.95rem;color:var(--muted)}
+  .links a:hover,.links a.on{color:var(--text)}
+  @media(max-width:640px){.links{display:none}}
+
+  .hero{padding:64px 0 30px;text-align:center;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(255,122,26,.16),transparent 70%)}
+  .tag{display:inline-block;font-size:.8rem;color:var(--accent2);border:1px solid rgba(255,122,26,.35);padding:5px 12px;border-radius:99px;margin-bottom:18px}
+  .hero h1{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:12px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{color:var(--muted);max-width:560px;margin:0 auto}
+
+  /* progress */
+  .prog{position:sticky;top:64px;z-index:5;background:var(--bg);padding:14px 0 10px}
+  .prog .bar{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden}
+  .prog .fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+  .prog small{display:block;color:var(--muted);font-size:.8rem;margin-top:6px;text-align:right}
+
+  form{padding:10px 0 80px}
+  fieldset{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:26px;margin-bottom:20px}
+  legend{font-family:"Space Grotesk";font-weight:700;font-size:1.15rem;padding:0 8px;display:flex;align-items:center;gap:10px}
+  legend b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#111;font-size:.9rem}
+  .hint{color:var(--muted);font-size:.9rem;margin:4px 0 16px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:620px){.row{grid-template-columns:1fr}}
+  .f{margin-bottom:16px}
+  .f:last-child{margin-bottom:0}
+  label.l{display:block;font-weight:500;font-size:.93rem;margin-bottom:6px}
+  label.l .req{color:var(--accent)}
+  label.l .opt{color:var(--muted);font-weight:400;font-size:.82rem}
+  input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],select,textarea{
+    width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);
+    font:inherit;font-size:.97rem;padding:11px 13px;outline:none;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+  textarea{min-height:96px;resize:vertical}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+  ::placeholder{color:#5d6a7b}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{cursor:pointer}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips span{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:.9rem;color:var(--muted);background:var(--panel2);transition:all .15s;user-select:none}
+  .chips input:checked + span{border-color:var(--accent);color:var(--text);background:rgba(255,122,26,.14)}
+  .chips input:focus-visible + span{outline:2px solid var(--accent2);outline-offset:2px}
+
+  /* package cards */
+  .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:620px){.pkgs{grid-template-columns:1fr}}
+  .pkgs label{cursor:pointer}
+  .pkgs input{position:absolute;opacity:0;pointer-events:none}
+  .pkgs .card{display:block;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel2);height:100%;transition:all .15s}
+  .pkgs .card strong{display:block;font-family:"Space Grotesk";font-size:1.02rem}
+  .pkgs .card small{color:var(--muted);font-size:.85rem}
+  .pkgs input:checked + .card{border-color:var(--accent);background:rgba(255,122,26,.12)}
+
+  /* color swatches */
+  .colors{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .colors input[type=color]{width:46px;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:4px;cursor:pointer}
+  .colors .lbl{font-size:.8rem;color:var(--muted);text-align:center;margin-top:2px}
+
+  .btn{display:inline-block;background:var(--accent);color:#111;font-weight:600;border:none;border-radius:10px;padding:14px 26px;cursor:pointer;font-size:1.02rem;transition:transform .1s,background .2s}
+  .btn:hover{background:var(--accent2)}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .submit{text-align:center}
+  .submit p{color:var(--muted);font-size:.85rem;margin-top:12px}
+  .err{color:var(--bad);font-size:.9rem;margin-top:12px;min-height:1.2em}
+
+  .done{display:none;text-align:center;padding:70px 0 100px}
+  .done .ico{font-size:3rem;margin-bottom:10px}
+  .done h2{font-size:2rem;margin-bottom:10px}
+  .done p{color:var(--muted);max-width:480px;margin:0 auto 24px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.88rem}
+  footer .wrap{max-width:1100px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo">Trecho<span>Labs</span></a>
+    <div class="links">
+      <a href="index.html#search">Domains</a>
+      <a href="index.html#websites">Websites</a>
+      <a href="drones.html">Drones</a>
+      <a href="start.html" class="on">Start a site</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag">Takes about 5 minutes</div>
+    <h1>Tell us about <em>your website.</em></h1>
+    <p>The more you share, the closer the first draft will be to what you're picturing. Skip anything you're not sure about, and we'll figure it out together.</p>
+  </div>
+</header>
+
+<div class="wrap" id="formWrap">
+  <div class="prog"><div class="bar"><div class="fill" id="progFill"></div></div><small id="progText">0% complete</small></div>
+
+  <form id="intake" novalidate>
+
+    <!-- 1. ABOUT YOU -->
+    <fieldset>
+      <legend><b>1</b> About you</legend>
+      <div class="row">
+        <div class="f"><label class="l" for="name">Your name <span class="req">*</span></label><input id="name" name="Name" type="text" required autocomplete="name"></div>
+        <div class="f"><label class="l" for="business">Business name <span class="req">*</span></label><input id="business" name="Business" type="text" required autocomplete="organization"></div>
+      </div>
+      <div class="row">
+        <div class="f"><label class="l" for="email">Email <span class="req">*</span></label><input id="email" name="Email" type="email" required autocomplete="email"></div>
+        <div class="f"><label class="l" for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="Phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="f">
+        <label class="l">Best way to reach you</label>
+        <div class="chips">
+          <label><input type="radio" name="Contact by" value="Email" checked><span>Email</span></label>
+          <label><input type="radio" name="Contact by" value="Phone call"><span>Phone call</span></label>
+          <label><input type="radio" name="Contact by" value="Text"><span>Text</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 2. THE BASICS -->
+    <fieldset>
+      <legend><b>2</b> Domain &amp; package</legend>
+      <div class="row">
+        <div class="f">
+          <label class="l" for="domain">Your domain</label>
+          <input id="domain" name="Domain" type="text" placeholder="yourbusiness.com">
+        </div>
+        <div class="f">
+          <label class="l" for="current">Current website <span class="opt">(if you have one)</span></label>
+          <input id="current" name="Current website" type="text" placeholder="oldsite.com">
+        </div>
+      </div>
+      <div class="f">
+        <label class="l">Package</label>
+        <div class="pkgs">
+          <label><input type="radio" name="Package" value="Starter Site"><span class="card"><strong>Starter</strong><small>One clean page to get found</small></span></label>
+          <label><input type="radio" name="Package" value="Business Site" checked><span class="card"><strong>Business</strong><small>Several pages for a local business</small></span></label>
+          <label><input type="radio" name="Package" value="Custom Build"><span class="card"><strong>Custom</strong><small>Store, booking, or something bigger</small></span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 3. YOUR BUSINESS -->
+    <fieldset>
+      <legend><b>3</b> Your business</legend>
+      <p class="hint">Write it like you'd explain it to a new customer.</p>
+      <div class="f"><label class="l" for="what">What does your business do? <span class="req">*</span></label><textarea id="what" name="What the business does" required placeholder="e.g. Family-owned lawn care in Bacon County. Mowing, edging, leaf cleanup, and pressure washing."></textarea></div>
+      <div class="f"><label class="l" for="who">Who are your customers?</label><textarea id="who" name="Customers" placeholder="e.g. Homeowners and small businesses within 30 miles of Alma."></textarea></div>
+      <div class="row">
+        <div class="f"><label class="l" for="area">Area you serve</label><input id="area" name="Service area" type="text" placeholder="City, county, or online"></div>
+        <div class="f"><label class="l" for="address">Business address <span class="opt">(if customers visit)</span></label><input id="address" name="Address" type="text" autocomplete="street-address"></div>
+      </div>
+      <div class="f"><label class="l" for="goal">What's the #1 thing you want people to do on the site?</label>
+        <select id="goal" name="Main goal">
+          <option value="">Pick one</option>
+          <option>Call me</option>
+          <option>Fill out a contact form or request a quote</option>
+          <option>Book an appointment</option>
+          <option>Buy something</option>
+          <option>Visit my location</option>
+          <option>Just learn about us</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <!-- 4. PAGES & FEATURES -->
+    <fieldset>
+      <legend><b>4</b> Pages &amp; features</legend>
+      <div class="f">
+        <label class="l">Which pages do you want?</label>
+        <div class="chips" data-group="Pages">
+          <label><input type="checkbox" value="Home" checked><span>Home</span></label>
+          <label><input type="checkbox" value="About"><span>About</span></label>
+          <label><input type="checkbox" value="Services"><span>Services</span></label>
+          <label><input type="checkbox" value="Pricing"><span>Pricing</span></label>
+          <label><input type="checkbox" value="Gallery / Our work"><span>Gallery / Our work</span></label>
+          <label><input type="checkbox" value="Reviews"><span>Reviews</span></label>
+          <label><input type="checkbox" value="FAQ"><span>FAQ</span></label>
+          <label><input type="checkbox" value="Team"><span>Team</span></label>
+          <label><input type="checkbox" value="Blog / News"><span>Blog / News</span></label>
+          <label><input type="checkbox" value="Contact" checked><span>Contact</span></label>
+        </div>
+      </div>
+      <div class="f">
+        <label class="l">Anything it needs to do?</label>
+        <div class="chips" data-group="Features">
+          <label><input type="checkbox" value="Contact form"><span>Contact form</span></label>
+          <label><input type="checkbox" value="Click-to-call button"><span>Click-to-call button</span></label>
+          <label><input type="checkbox" value="Google Map"><span>Google Map</span></label>
+          <label><input type="checkbox" value="Online booking"><span>Online booking</span></label>
+          <label><input type="checkbox" value="Online store"><span>Online store</span></label>
+          <label><input type="checkbox" value="Take payments / donations"><span>Payments / donations</span></label>
+          <label><input type="checkbox" value="Business hours"><span>Business hours</span></label>
+          <label><input type="checkbox" value="Social media links"><span>Social media links</span></label>
+          <label><input type="checkbox" value="Email newsletter signup"><span>Newsletter signup</span></label>
+          <label><input type="checkbox" value="Business email (you@yourdomain)"><span>Business email address</span></label>
+        </div>
+      </div>
+      <div class="f"><label class="l" for="features">Anything else it should do?</label><textarea id="features" name="Other features" placeholder="e.g. Show a menu that I can update myself, or a page for upcoming events."></textarea></div>
+    </fieldset>
+
+    <!-- 5. LOOK & FEEL -->
+    <fieldset>
+      <legend><b>5</b> Look &amp; feel</legend>
+      <div class="f">
+        <label class="l">Pick the vibe <span class="opt">(choose any)</span></label>
+        <div class="chips" data-group="Style">
+          <label><input type="checkbox" value="Clean & simple"><span>Clean &amp; simple</span></label>
+          <label><input type="checkbox" value="Bold & modern"><span>Bold &amp; modern</span></label>
+          <label><input type="checkbox" value="Rustic / Country"><span>Rustic / Country</span></label>
+          <label><input type="checkbox" value="Professional / Corporate"><span>Professional</span></label>
+          <label><input type="checkbox" value="Fun & colorful"><span>Fun &amp; colorful</span></label>
+          <label><input type="checkbox" value="Luxury / Upscale"><span>Luxury</span></label>
+          <label><input type="checkbox" value="Outdoorsy / Rugged"><span>Outdoorsy / Rugged</span></label>
+          <label><input type="checkbox" value="Dark theme"><span>Dark theme</span></label>
+        </div>
+      </div>
+      <div class="f">
+        <label class="l">Brand colors <span class="opt">(tap to change, or leave them)</span></label>
+        <div class="colors">
+          <div><input type="color" id="c1" value="#ff7a1a"><div class="lbl">Main</div></div>
+          <div><input type="color" id="c2" value="#1d2b3a"><div class="lbl">Second</div></div>
+          <div><input type="color" id="c3" value="#f4f1ea"><div class="lbl">Accent</div></div>
+          <div class="chips" style="margin-left:6px"><label><input type="checkbox" id="noColors" checked><span>Not sure, you pick</span></label></div>
+        </div>
+      </div>
+      <div class="f"><label class="l" for="likes">Websites you like <span class="opt">(any business, any industry)</span></label><textarea id="likes" name="Sites they like" placeholder="Paste links and tell us what you like about each one."></textarea></div>
+      <div class="f"><label class="l" for="dislikes">Anything you definitely don't want?</label><input id="dislikes" name="Don't want" type="text" placeholder="e.g. No pink, no stock photos of people in suits"></div>
+    </fieldset>
+
+    <!-- 6. CONTENT -->
+    <fieldset>
+      <legend><b>6</b> Content</legend>
+      <div class="row">
+        <div class="f">
+          <label class="l" for="logo">Do you have a logo?</label>
+          <select id="logo" name="Logo">
+            <option value="">Pick one</option>
+            <option>Yes, I'll send it</option>
+            <option>No, I need one made</option>
+            <option>No, just use the business name</option>
+          </select>
+        </div>
+        <div class="f">
+          <label class="l" for="photos">Photos</label>
+          <select id="photos" name="Photos">
+            <option value="">Pick one</option>
+            <option>I have my own photos</option>
+            <option>I have a few, fill in the rest</option>
+            <option>Use stock photos</option>
+          </select>
+        </div>
+      </div>
+      <div class="f">
+        <label class="l" for="text">Who's writing the words on the site?</label>
+        <select id="text" name="Website text">
+          <option value="">Pick one</option>
+          <option>I'll write it</option>
+          <option>Write it for me from what I've told you</option>
+          <option>Mix: I'll give notes, you polish it</option>
+        </select>
+      </div>
+      <div class="f"><label class="l" for="social">Social media links</label><textarea id="social" name="Social links" style="min-height:70px" placeholder="Facebook, Instagram, TikTok, Google Business page..."></textarea></div>
+      <p class="hint" style="margin:0">You can email your logo and photos to us after you submit. We'll reply with where to send them.</p>
+    </fieldset>
+
+    <!-- 7. TIMING -->
+    <fieldset>
+      <legend><b>7</b> Timing &amp; extras</legend>
+      <div class="row">
+        <div class="f">
+          <label class="l" for="when">When do you need it live?</label>
+          <select id="when" name="Timeline">
+            <option value="">Pick one</option>
+            <option>ASAP</option>
+            <option>Within 2 weeks</option>
+            <option>Within a month</option>
+            <option>No rush</option>
+            <option>By a specific date</option>
+          </select>
+        </div>
+        <div class="f"><label class="l" for="date">Specific date <span class="opt">(if any)</span></label><input id="date" name="Date needed" type="date"></div>
+      </div>
+      <div class="f">
+        <label class="l">After launch, want us to keep it updated?</label>
+        <div class="chips">
+          <label><input type="radio" name="Ongoing updates" value="Yes"><span>Yes, handle updates for me</span></label>
+          <label><input type="radio" name="Ongoing updates" value="No"><span>No, I'll manage it</span></label>
+          <label><input type="radio" name="Ongoing updates" value="Not sure" checked><span>Not sure yet</span></label>
+        </div>
+      </div>
+      <div class="f"><label class="l" for="notes">Anything else we should know?</label><textarea id="notes" name="Other notes"></textarea></div>
+    </fieldset>
+
+    <!-- honeypot for spam bots -->
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+    <div class="submit">
+      <button class="btn" type="submit" id="submitBtn">Send my website details</button>
+      <div class="err" id="err"></div>
+      <p>We'll review everything and reach out within 1–2 business days.</p>
+    </div>
+  </form>
+</div>
+
+<div class="wrap done" id="done">
+  <div class="ico">✅</div>
+  <h2>Got it, thank you!</h2>
+  <p id="doneMsg">Your website details were sent. We'll look everything over and reach out within 1–2 business days to talk next steps.</p>
+  <a class="btn" href="index.html">Back to home</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Trecho Labs</div>
+    <div><a href="index.html">Websites &amp; Domains</a> · <a href="drones.html">Drones</a></div>
+  </div>
+</footer>
+
+<script>
+/* ============ EDIT THESE ============ */
+
+const CONTACT_EMAIL = "itstreyyt@gmail.com";
+
+// Free form inbox (recommended). Get a free access key at https://web3forms.com
+// using the email above, paste it here, and answers arrive in your inbox.
+// Leave it empty and the form opens the customer's email app with everything filled in instead.
+const WEB3FORMS_KEY = "";
+
+/* ==================================== */
+
+const $ = id => document.getElementById(id);
+$("yr").textContent = new Date().getFullYear();
+const form = $("intake");
+
+// Prefill from the link, e.g. start.html?domain=joeslawn.com&package=Business
+const qs = new URLSearchParams(location.search);
+if (qs.get("domain")) $("domain").value = qs.get("domain");
+if (qs.get("package")){
+  const p = qs.get("package").toLowerCase();
+  form.querySelectorAll('input[name="Package"]').forEach(r => { if (r.value.toLowerCase().startsWith(p)) r.checked = true; });
+}
+
+// Picking a color means they have colors in mind
+["c1","c2","c3"].forEach(id => $(id).addEventListener("input", () => { $("noColors").checked = false; }));
+
+// Progress bar: counts answered questions
+const tracked = [...form.querySelectorAll("input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea")];
+function updateProgress(){
+  const filled = tracked.filter(el => el.value.trim()).length;
+  const pct = Math.round(filled / tracked.length * 100);
+  $("progFill").style.width = pct + "%";
+  $("progText").textContent = pct + "% complete";
+}
+form.addEventListener("input", updateProgress);
+form.addEventListener("change", updateProgress);
+updateProgress();
+
+// Gather every answer into a clean, ordered list
+function collect(){
+  const data = [];
+  const add = (k, v) => { if (v && String(v).trim()) data.push([k, String(v).trim()]); };
+  const seenRadio = new Set();
+  form.querySelectorAll("fieldset").forEach(fs => {
+    fs.querySelectorAll("input,select,textarea,.chips[data-group]").forEach(el => {
+      if (el.classList && el.classList.contains("chips")){
+        const picked = [...el.querySelectorAll("input:checked")].map(i => i.value);
+        add(el.dataset.group, picked.join(", "));
+      } else if (el.type === "radio"){
+        if (seenRadio.has(el.name)) return;
+        seenRadio.add(el.name);
+        const c = form.querySelector(`input[name="${el.name}"]:checked`);
+        add(el.name, c && c.value);
+      } else if (el.name && el.type !== "checkbox" && el.type !== "color"){
+        add(el.name, el.value);
+      }
+    });
+    if (fs.contains($("c1"))){
+      add("Brand colors", $("noColors").checked ? "Not sure, you pick" : [$("c1").value, $("c2").value, $("c3").value].join(", "));
+    }
+  });
+  return data;
+}
+
+function validate(){
+  for (const el of form.querySelectorAll("[required]")){
+    if (!el.value.trim()){ el.focus(); return "Please fill in: " + el.previousElementSibling.textContent.replace("*","").trim(); }
+  }
+  if (!/^\S+@\S+\.\S+$/.test($("email").value.trim())){ $("email").focus(); return "That email doesn't look right."; }
+  return "";
+}
+
+function showDone(msg){
+  $("formWrap").style.display = "none";
+  $("done").style.display = "block";
+  if (msg) $("doneMsg").textContent = msg;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  $("err").textContent = "";
+  if (form.botcheck.checked) return;
+  const problem = validate();
+  if (problem){ $("err").textContent = problem; return; }
+
+  const data = collect();
+  const business = $("business").value.trim();
+  const subject = "New website request: " + business;
+
+  if (WEB3FORMS_KEY){
+    const btn = $("submitBtn");
+    btn.disabled = true; btn.textContent = "Sending…";
+    try{
+      const payload = { access_key: WEB3FORMS_KEY, subject, from_name: "Trecho Labs website", replyto: $("email").value.trim() };
+      data.forEach(([k, v]) => payload[k] = v);
+      const r = await fetch("https://api.web3forms.com/submit", {
+        method:"POST", headers:{ "Content-Type":"application/json", Accept:"application/json" }, body: JSON.stringify(payload)
+      });
+      const j = await r.json();
+      if (!j.success) throw new Error(j.message || "Send failed");
+      showDone();
+    }catch(err){
+      btn.disabled = false; btn.textContent = "Send my website details";
+      $("err").textContent = "Something went wrong sending that. Please try again, or email " + CONTACT_EMAIL + ".";
+    }
+    return;
+  }
+
+  // Fallback: open the customer's email app with every answer filled in
+  const body = data.map(([k, v]) => k + ": " + v).join("\n\n");
+  location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  showDone("Your email app should have opened with everything filled in. Just hit send, and we'll reach out within 1–2 business days.");
+});
+</script>
+</body>
+</html>
