@@ -1,0 +1,89 @@
+/* Trecho Labs shared theme: light by default, dark via the moon toggle.
+   Loaded after each page's own <style>, so it wins where they overlap. */
+
+:root{
+  --bg:#f8f9fa; --panel:#ffffff; --panel2:#f2f4f6; --line:#e5e8ec;
+  --text:#2a2e33; --muted:#5f6670; --muted2:#9aa1ab;
+  --accent:#ff6c00; --accent2:#ff8a33; --on-accent:#ffffff;
+  --tint:rgba(255,108,0,.08); --tint2:rgba(255,108,0,.16);
+  --ok:#15803d; --bad:#dc2626; --warn:#b45309;
+  --navbg:rgba(248,249,250,.86);
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 12px 32px rgba(16,24,40,.07);
+  --shadow-lg:0 2px 4px rgba(16,24,40,.05), 0 24px 48px rgba(16,24,40,.10);
+  --radius:20px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0b0f14; --panel:#121821; --panel2:#18202b; --line:#243041;
+  --text:#e8edf3; --muted:#9aa6b6; --muted2:#6b7787;
+  --accent:#ff7a1a; --accent2:#ffa060; --on-accent:#111;
+  --tint:rgba(255,122,26,.10); --tint2:rgba(255,122,26,.18);
+  --ok:#2ecc71; --bad:#ff5c5c; --warn:#f1c40f;
+  --navbg:rgba(11,15,20,.86);
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.25);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.3), 0 24px 48px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+h1,h2,h3,.logo,.price,.amt,.raised,legend,.tier .amt,.pbox .amt,.vs,.avatar,.goal .raised{font-family:Inter,system-ui,sans-serif !important;letter-spacing:-.02em}
+h1,h2{font-weight:800}
+
+/* nav */
+nav{background:var(--navbg) !important;border-bottom:1px solid var(--line) !important}
+.logo{font-weight:800;font-size:1.3rem}
+.links a{font-weight:500}
+.links{align-items:center}
+.theme-btn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;transition:border-color .2s,transform .2s}
+.theme-btn:hover{border-color:var(--accent);transform:rotate(-12deg)}
+.theme-btn svg{width:18px;height:18px}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-cta{display:none}
+@media(max-width:640px){.nav-cta{display:inline-block}}
+
+/* promo strip */
+.promo{background:var(--panel) !important}
+.promo:hover{background:var(--panel2) !important}
+
+/* buttons: pills */
+.btn{border-radius:999px !important;background:var(--accent);color:var(--on-accent) !important;font-weight:700;box-shadow:0 6px 18px rgba(255,108,0,.25);transition:transform .15s,box-shadow .2s,background .2s !important}
+.btn:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,108,0,.32)}
+.btn.ghost{background:var(--panel) !important;color:var(--text) !important;border:1px solid var(--line) !important;box-shadow:var(--shadow)}
+.btn.ghost:hover{border-color:var(--accent) !important;color:var(--accent) !important}
+
+/* chips / tags */
+.tag{background:var(--tint);border:1px solid var(--tint2) !important;color:var(--accent) !important;font-weight:600}
+
+/* cards */
+.card,fieldset,.goal,.pbox,details,.spec{background:var(--panel) !important;border:1px solid var(--line) !important;border-radius:var(--radius) !important;box-shadow:var(--shadow)}
+.card{transition:transform .25s,box-shadow .25s,border-color .25s !important}
+.card:hover{transform:translateY(-4px) !important;box-shadow:var(--shadow-lg);border-color:var(--tint2) !important}
+.pbox.ours,.tier.pop{border-color:var(--accent) !important;background:linear-gradient(160deg,var(--tint),var(--panel) 70%) !important}
+
+/* alternating section bands */
+.alt{background:var(--panel2) !important}
+.alt .card,.alt details{background:var(--panel) !important}
+
+/* inputs */
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],select,textarea{background:var(--panel) !important;border-color:var(--line) !important;color:var(--text) !important}
+input:focus,select:focus,textarea:focus{border-color:var(--accent) !important;box-shadow:0 0 0 4px var(--tint)}
+::placeholder{color:var(--muted2) !important}
+.chips span,.pkgs .card{background:var(--panel) !important}
+.chips input:checked + span,.pkgs input:checked + .card{background:var(--tint) !important;border-color:var(--accent) !important;color:var(--text) !important}
+
+/* CTA band */
+.cta .box{background:linear-gradient(135deg,var(--tint2),var(--tint)) !important;border:1px solid var(--tint2) !important;border-radius:28px !important}
+
+/* misc dark-theme leftovers */
+.bar{background:var(--panel2) !important;border-color:var(--line) !important}
+.road::before{background:var(--line) !important}
+.step::before{background:var(--panel) !important;border-color:var(--line) !important}
+.step.now::before{background:var(--accent) !important;border-color:var(--accent) !important}
+.tier .badge,legend b,.promo-new,.steps .card h3::before{color:var(--on-accent) !important}
+.hero{background:radial-gradient(ellipse 55% 55% at 80% 10%,var(--tint2),transparent 70%) !important}
+footer{background:var(--panel)}
+
+/* scroll reveal (content stays visible if JS is off) */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
