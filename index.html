@@ -207,11 +207,12 @@
 // Where "Get it" and "Email" buttons send people
 const CONTACT_EMAIL = "itstreyyt@gmail.com";
 
-// What each domain ending COSTS YOU per year (USD), from your registrar.
-// These are rough placeholders. Replace them with your real costs.
+// What each domain ending COSTS YOU per year (USD) at Cloudflare Registrar (sold at cost).
+// Uses the yearly RENEWAL price where it's higher than year one, so year two never loses money.
+// Checked Dec 2, 2026 against cfdomainpricing.com and domainoffer.net. Re-check now and then.
 const COSTS = {
-  "com": 11, "net": 12, "org": 11, "co": 25, "io": 40,
-  "dev": 13, "app": 15, "us": 9, "shop": 5, "biz": 15, "info": 12
+  "com": 11.17, "net": 11.86, "org": 11.20, "co": 30.00, "io": 50.00,
+  "dev": 12.20, "app": 14.20, "us": 6.50, "shop": 30.20, "biz": 18.20, "info": 21.20
 };
 
 // Your markup on top of cost. 0.5 = 50%.
