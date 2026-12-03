@@ -20,6 +20,14 @@
   .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
   h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15}
 
+  /* drone promo strip */
+  .promo{display:block;text-align:center;font-size:.86rem;padding:9px 16px;color:var(--muted);background:var(--panel);border-bottom:1px solid var(--line);transition:color .2s,background .2s}
+  .promo b{color:var(--text);font-weight:600}
+  .promo:hover{color:var(--text);background:var(--panel2)}
+  .promo-new{display:inline-block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;background:var(--accent);color:#111;border-radius:99px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+  .promo-arrow{color:var(--accent);margin-left:4px;display:inline-block;transition:transform .2s}
+  .promo:hover .promo-arrow{transform:translateX(3px)}
+
   /* nav */
   nav{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
@@ -103,15 +111,17 @@
 </head>
 <body>
 
+<a class="promo" href="drones.html"><span class="promo-new">New</span> We also build drones. Check out <b>Trecho Drones</b>, affordable US-made thermal drones <span class="promo-arrow">&rarr;</span></a>
+
 <nav>
   <div class="wrap">
     <a href="index.html" class="logo">Trecho<span>Labs</span></a>
     <div class="links">
-      <a href="drones.html">Trecho Drones</a>
       <a href="#search">Domains</a>
       <a href="#websites">Websites</a>
       <a href="start.html">Start a site</a>
       <a href="#contact">Contact</a>
+      <a href="drones.html">Drones</a>
     </div>
   </div>
 </nav>
@@ -132,24 +142,6 @@
     <div id="results"></div>
   </div>
 </header>
-
-<!-- DRONES -->
-<section class="drones" id="drones">
-  <div class="wrap split">
-    <div>
-      <div class="tag">Help fund the first production run</div>
-      <h2>Trecho Drones</h2>
-      <p>Affordable, US-built thermal drones, made to order one at a time. Built for spotting animals and running off the tool batteries you already own. Help us hit our goal and we start manufacturing.</p>
-      <a href="drones.html" class="btn">Support the build</a>
-    </div>
-    <div class="spec">
-      <div><span>Built in</span><span>USA</span></div>
-      <div><span>Camera</span><span>Thermal</span></div>
-      <div><span>Batteries</span><span>Milwaukee / DeWalt</span></div>
-      <div><span>Made</span><span>To order</span></div>
-    </div>
-  </div>
-</section>
 
 <!-- WEBSITES -->
 <section id="websites">
