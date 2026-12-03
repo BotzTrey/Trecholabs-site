@@ -353,10 +353,9 @@
 
 const CONTACT_EMAIL = "itstreyyt@gmail.com";
 
-// Free form inbox (recommended). Get a free access key at https://web3forms.com
-// using the email above, paste it here, and answers arrive in your inbox.
-// Leave it empty and the form opens the customer's email app with everything filled in instead.
-const WEB3FORMS_KEY = "";
+// Answers are emailed to CONTACT_EMAIL through FormSubmit (free, no sign-up, same as the Birdhouse site).
+// The very first submission sends an "Activate form" email to CONTACT_EMAIL. Click it once and you're set.
+const USE_FORMSUBMIT = true;
 
 /* ==================================== */
 
@@ -439,17 +438,17 @@ form.addEventListener("submit", async e => {
   const business = $("business").value.trim();
   const subject = "New website request: " + business;
 
-  if (WEB3FORMS_KEY){
+  if (USE_FORMSUBMIT){
     const btn = $("submitBtn");
     btn.disabled = true; btn.textContent = "Sending…";
     try{
-      const payload = { access_key: WEB3FORMS_KEY, subject, from_name: "Trecho Labs website", replyto: $("email").value.trim() };
+      const payload = { _subject: subject, _template: "table", _captcha: "false", _replyto: $("email").value.trim() };
       data.forEach(([k, v]) => payload[k] = v);
-      const r = await fetch("https://api.web3forms.com/submit", {
+      const r = await fetch("https://formsubmit.co/ajax/" + CONTACT_EMAIL, {
         method:"POST", headers:{ "Content-Type":"application/json", Accept:"application/json" }, body: JSON.stringify(payload)
       });
-      const j = await r.json();
-      if (!j.success) throw new Error(j.message || "Send failed");
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "Send failed");
       showDone();
     }catch(err){
       btn.disabled = false; btn.textContent = "Send my website details";
