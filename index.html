@@ -191,7 +191,7 @@
           <div class="tiles"><b></b><b></b><b></b></div>
         </div>
       </div>
-      <div class="float f1"><div class="ic">✓</div><div><strong>yourbusiness.com</strong><small>Available · $16.99/yr</small></div></div>
+      <div class="float f1"><div class="ic">✓</div><div><strong>yourbusiness.com</strong><small>Available · $19.99/yr</small></div></div>
       <div class="float f2"><div class="ic">★</div><div><strong>Your site is live</strong><small>Looks great on every phone</small></div></div>
     </div>
   </div>
@@ -200,7 +200,7 @@
 <!-- HIGHLIGHTS -->
 <div class="strip">
   <div class="wrap">
-    <div><b>$16.99</b><span>.com domains per year</span></div>
+    <div><b>$19.99</b><span>.com domains per year</span></div>
     <div><b>Free</b><span>domain search</span></div>
     <div><b>5 min</b><span>to tell us what you want</span></div>
     <div><b>100%</b><span>mobile-friendly</span></div>
@@ -283,9 +283,8 @@
 // Where "Get it" and "Email" buttons send people
 const CONTACT_EMAIL = "trecholabs@gmail.com";
 
-// What each domain ending COSTS YOU per year (USD) at Cloudflare Registrar (sold at cost).
-// Uses the yearly RENEWAL price where it's higher than year one, so year two never loses money.
-// Checked Dec 2, 2026 against cfdomainpricing.com and domainoffer.net. Re-check now and then.
+// What each domain ending COSTS YOU per year (USD) at Cloudflare Registrar (renewal price).
+// Checked Dec 2, 2026 against cfdomainpricing.com and domainoffer.net.
 const COSTS = {
   "com": 11.17, "net": 11.86, "org": 11.20, "co": 30.00, "io": 50.00,
   "dev": 12.20, "app": 14.20, "us": 6.50, "shop": 30.20, "biz": 18.20, "info": 21.20
@@ -294,13 +293,17 @@ const COSTS = {
 // Your markup on top of cost. 0.5 = 50%.
 const MARKUP = 0.5;
 
+// Fixed prices that override the markup for specific endings.
+const FIXED_PRICES = { "com": 19.99 };
+
 // Endings checked automatically when someone searches a name
 const SUGGEST = ["com", "net", "org", "co", "io", "dev"];
 
 /* ==================================== */
 
-// Customer price = cost + markup, rounded up to the next .99
+// Customer price = fixed price if set, otherwise cost + markup rounded up to the next .99
 function priceFor(tld){
+  if (FIXED_PRICES[tld] != null) return FIXED_PRICES[tld];
   const cost = COSTS[tld];
   if (cost == null) return null;
   return Math.ceil(cost * (1 + MARKUP)) - 0.01;

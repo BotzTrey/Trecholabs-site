@@ -164,6 +164,14 @@
         </div>
       </div>
       <div class="f">
+        <label class="l">Domain</label>
+        <div class="chips">
+          <label><input type="radio" name="Domain plan" value="Register it for me" checked><span>Register it for me</span></label>
+          <label><input type="radio" name="Domain plan" value="I already own it"><span>I already own this domain</span></label>
+        </div>
+        <p class="hint" id="payNote" style="margin:10px 0 0">For .com domains ($19.99/yr) you'll pay on Stripe's secure checkout right after you send this. For other endings we'll email you a payment link. If your domain turns out to be taken, we'll help you pick another or refund you.</p>
+      </div>
+      <div class="f">
         <label class="l">Package</label>
         <div class="pkgs">
           <label><input type="radio" name="Package" value="Starter Site"><span class="card"><strong>Starter</strong><small>One clean page to get found</small></span></label>
@@ -340,7 +348,11 @@
   <div class="ico">✅</div>
   <h2>Got it, thank you!</h2>
   <p id="doneMsg">Your website details were sent. We'll look everything over and reach out within 1–2 business days to talk next steps.</p>
-  <a class="btn" href="index.html">Back to home</a>
+  <div id="payStep" style="display:none;margin:0 auto 26px;max-width:460px">
+    <p style="margin-bottom:14px"><b style="color:var(--text)">Last step:</b> grab your domain before someone else does. Taking you to secure checkout…</p>
+    <a class="btn" id="payBtn" href="#">Pay $19.99 for your domain</a>
+  </div>
+  <a class="btn ghost" href="index.html" id="homeBtn">Back to home</a>
 </div>
 
 <footer>
@@ -359,6 +371,11 @@ const CONTACT_EMAIL = "trecholabs@gmail.com";
 // The very first submission sends an "Activate form" email to CONTACT_EMAIL. Click it once and you're set.
 const USE_FORMSUBMIT = true;
 
+// Stripe Payment Link for one year of .com domain registration ($19.99, fixed price).
+// Paste the buy.stripe.com link here. Leave empty to skip the payment step.
+const DOMAIN_PAY_URL = "";
+const DOMAIN_PRICE_TEXT = "$19.99";
+
 /* ==================================== */
 
 const $ = id => document.getElementById(id);
@@ -372,6 +389,11 @@ if (qs.get("package")){
   const p = qs.get("package").toLowerCase();
   form.querySelectorAll('input[name="Package"]').forEach(r => { if (r.value.toLowerCase().startsWith(p)) r.checked = true; });
 }
+
+// Show the payment note only when we're registering the domain for them
+form.querySelectorAll('input[name="Domain plan"]').forEach(r => r.addEventListener("change", () => {
+  $("payNote").style.display = form.querySelector('input[name="Domain plan"]:checked').value === "Register it for me" ? "block" : "none";
+}));
 
 // Picking a color means they have colors in mind
 ["c1","c2","c3"].forEach(id => $(id).addEventListener("input", () => { $("noColors").checked = false; }));
@@ -422,11 +444,37 @@ function validate(){
   return "";
 }
 
+function needsDomainPayment(){
+  const plan = form.querySelector('input[name="Domain plan"]:checked');
+  const d = $("domain").value.trim().toLowerCase().replace(/\/.*$/, "");
+  // The $19.99 checkout is only for .com; other endings get an emailed payment link
+  return !!(DOMAIN_PAY_URL && /\.com$/.test(d) && plan && plan.value === "Register it for me");
+}
+
+function payLink(){
+  const u = new URL(DOMAIN_PAY_URL);
+  const email = $("email").value.trim();
+  if (email) u.searchParams.set("prefilled_email", email);
+  // Stripe only allows letters, numbers, - and _ here, so joes.com becomes joes_com
+  const ref = $("domain").value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/[^a-z0-9-]/g, "_").slice(0, 200);
+  if (ref) u.searchParams.set("client_reference_id", ref);
+  return u.toString();
+}
+
 function showDone(msg){
   $("formWrap").style.display = "none";
   $("done").style.display = "block";
   if (msg) $("doneMsg").textContent = msg;
   window.scrollTo({top:0, behavior:"smooth"});
+  if (needsDomainPayment()){
+    const link = payLink();
+    const d = $("domain").value.trim();
+    $("payBtn").href = link;
+    $("payBtn").textContent = "Pay " + DOMAIN_PRICE_TEXT + " for " + d;
+    $("payStep").style.display = "block";
+    $("homeBtn").style.display = "none";
+    setTimeout(() => { location.href = link; }, 2500);
+  }
 }
 
 form.addEventListener("submit", async e => {
