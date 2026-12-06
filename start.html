@@ -453,8 +453,16 @@ form.addEventListener("submit", async e => {
       if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "Send failed");
       showDone();
     }catch(err){
+      console.warn("Form send failed:", err && err.message);
       btn.disabled = false; btn.textContent = "Send my website details";
-      $("err").textContent = "Something went wrong sending that. Please try again, or email " + CONTACT_EMAIL + ".";
+      const body = data.map(([k, v]) => k + ": " + v).join("\n\n");
+      const mail = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      $("err").innerHTML = "";
+      $("err").append("That didn't go through. ");
+      const a = document.createElement("a");
+      a.href = mail; a.textContent = "Send it by email instead";
+      a.style.cssText = "color:var(--accent);font-weight:600;text-decoration:underline";
+      $("err").append(a, " (your answers are already filled in).");
     }
     return;
   }
