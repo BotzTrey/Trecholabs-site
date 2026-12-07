@@ -117,6 +117,34 @@
   .pkg ul{flex:1}
   .pkg .btn{align-self:flex-start;padding:11px 22px;font-size:.93rem}
 
+
+  /* recent work */
+  .work{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  @media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+  .shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);background:#141414;display:block;transition:transform .3s}
+  .shot:hover{transform:translateY(-4px)}
+  .shot .chrome{display:flex;gap:6px;align-items:center;padding:11px 14px;background:#1f1f1f;border-bottom:1px solid #2c2c2c}
+  .shot .chrome i{width:9px;height:9px;border-radius:50%;background:#3a3a3a;display:block}
+  .shot .chrome u{margin-left:10px;flex:1;text-decoration:none;font-size:.72rem;color:#9a9a9a;background:#141414;border:1px solid #2c2c2c;border-radius:99px;padding:3px 10px}
+  .shot img{display:block;width:100%;height:auto}
+  .bh{position:relative;aspect-ratio:16/10;overflow:hidden;background:repeating-linear-gradient(135deg,#1a1a1a 0 6px,#1d1d1d 6px 12px);color:#fff;font-family:Montserrat,Inter,sans-serif}
+  .bh .ring{position:absolute;left:50%;top:44%;border-radius:50%;transform:translate(-50%,-50%)}
+  .bh .r1{width:86%;aspect-ratio:1;border:3px solid rgba(232,111,20,.45)}
+  .bh .r2{width:68%;aspect-ratio:1;border:1px solid rgba(255,255,255,.14)}
+  .bh .r3{width:28%;aspect-ratio:1;border:3px solid #1f8f87;background:#232323;display:grid;place-items:center}
+  .bh .r3 b{font-size:clamp(1rem,2.4vw,1.5rem);letter-spacing:.12em;font-weight:800;color:#e86f14}
+  .bh .top{position:absolute;top:5%;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center;font-size:clamp(.45rem,1vw,.62rem);letter-spacing:.14em;font-weight:700}
+  .bh .top .reg{background:#e86f14;padding:5px 10px}
+  .bh .top .nav{display:flex;gap:12px;opacity:.85}
+  @media(max-width:520px){.bh .top .nav{display:none}}
+  .bh .tl{position:absolute;left:0;right:0;bottom:8%;text-align:center}
+  .bh .tl h4{font-size:clamp(.9rem,2.4vw,1.5rem);font-weight:800;letter-spacing:.02em}
+  .bh .tl p{font-size:clamp(.45rem,1vw,.65rem);letter-spacing:.28em;color:#26a69a;margin-top:6px;font-weight:700}
+  .work h3{font-size:clamp(1.5rem,3vw,2rem);margin:6px 0 12px}
+  .work .lede{color:var(--muted);margin-bottom:18px}
+  .feats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .feats span{font-size:.86rem;padding:6px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--text)}
+  .feats span::before{content:"✓";color:var(--accent);font-weight:700;margin-right:6px}
   /* process */
   .process{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
   .process::before{content:"";position:absolute;top:32px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--tint2),var(--accent),var(--tint2))}
@@ -157,6 +185,7 @@
     <div class="links">
       <a href="#search">Domains</a>
       <a href="#websites">Websites</a>
+      <a href="#work">Our work</a>
       <a href="#process">How it works</a>
       <a href="start.html">Start a site</a>
       <a href="drones.html">Drones</a>
@@ -244,8 +273,38 @@
   </div>
 </section>
 
+<!-- RECENT WORK -->
+<section class="alt" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Recent <em>work</em></h2>
+      <p>Real sites for real local organizations.</p>
+    </div>
+    <div class="work">
+      <a class="shot" href="https://birdhousewrestlingclub.com" target="_blank" rel="noopener" aria-label="Visit birdhousewrestlingclub.com">
+        <div class="chrome"><i></i><i></i><i></i><u>birdhousewrestlingclub.com</u></div>
+        <div class="bh" id="bhPreview">
+          <div class="ring r1"></div><div class="ring r2"></div>
+          <div class="ring r3"><b>BWC</b></div>
+          <div class="top"><span>BIRDHOUSE</span><span class="nav"><span>SCHEDULE</span><span>LESSONS</span><span>DONATE</span></span><span class="reg">REGISTER</span></div>
+          <div class="tl"><h4>EXPECT TO WIN.</h4><p>FOLKSTYLE · FREESTYLE · GRECO</p></div>
+        </div>
+      </a>
+      <div>
+        <div class="tag">Youth sports club · Land O' Lakes, FL</div>
+        <h3>Birdhouse Wrestling Club</h3>
+        <p class="lede">A nonprofit wrestling club needed one place for parents to sign kids up, find practice, book lessons and support the team. We designed, built and host their site, and keep it updated for them.</p>
+        <div class="feats">
+          <span>Online registration</span><span>Practice schedule</span><span>Private lesson requests</span><span>Stripe donations</span><span>Map &amp; directions</span><span>Mobile-friendly</span>
+        </div>
+        <a class="btn ghost" href="https://birdhousewrestlingclub.com" target="_blank" rel="noopener">Visit the live site &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PROCESS -->
-<section class="alt" id="process">
+<section id="process">
   <div class="wrap">
     <div class="sec-head">
       <h2>How it <em>works</em></h2>
