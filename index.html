@@ -130,6 +130,13 @@
   .shot img{display:block;width:100%;height:auto}
   .work h3{font-size:clamp(1.5rem,3vw,2rem);margin:6px 0 12px}
   .work .lede{color:var(--muted);margin-bottom:18px}
+  .work-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}
+  @media(max-width:760px){.work-more{grid-template-columns:minmax(0,1fr);gap:48px}}
+  .proj h3{font-size:1.35rem;margin:22px 0 8px}
+  .proj .lede{color:var(--muted);margin-bottom:14px}
+  .proj .feats{margin-bottom:16px}
+  .more{display:inline-flex;align-items:center;font-weight:600;color:var(--accent-ink)}
+  .more:hover{text-decoration:underline;text-underline-offset:3px}
   .feats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
   .feats span{font-size:.86rem;padding:6px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--text)}
   .feats span{display:inline-flex;align-items:center;gap:6px}
@@ -261,7 +268,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Recent <em>work</em></h2>
-      <p>Real sites for real local organizations.</p>
+      <p>Real sites for local businesses and clubs.</p>
     </div>
     <div class="work">
       <a class="shot" href="https://birdhousewrestlingclub.com" target="_blank" rel="noopener" aria-label="Visit birdhousewrestlingclub.com">
@@ -276,6 +283,28 @@
         </div>
         <a class="btn ghost" href="https://birdhousewrestlingclub.com" target="_blank" rel="noopener">Visit the live site <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
+    </div>
+    <div class="work-more">
+      <article class="proj">
+        <a class="shot" href="https://averygillconstruction.com/" target="_blank" rel="noopener" aria-label="Visit averygillconstruction.com">
+          <div class="chrome"><i></i><i></i><i></i><u>averygillconstruction.com</u></div>
+          <img src="img/avery-gill.jpg" width="800" height="486" loading="lazy" decoding="async" alt="Avery Gill Construction homepage: Built right the first time, with a project picker and a photo of a wraparound porch at night.">
+        </a>
+        <h3>Avery Gill Construction</h3>
+        <p class="lede">A home builder in Southeast Georgia. A bold site where homeowners pick their project and go straight to a free estimate request.</p>
+        <div class="feats"><span>Free estimate requests</span><span>Project picker</span><span>Photo gallery</span><span>Click-to-call</span></div>
+        <a class="more" href="https://averygillconstruction.com/" target="_blank" rel="noopener">Visit the live site <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="proj">
+        <a class="shot" href="https://colbygillconstruction.com/" target="_blank" rel="noopener" aria-label="Visit colbygillconstruction.com">
+          <div class="chrome"><i></i><i></i><i></i><u>colbygillconstruction.com</u></div>
+          <img src="img/colby-gill.jpg" width="800" height="505" loading="lazy" decoding="async" alt="Colby Gill Construction homepage: Your builder, from the ground up, with a project picker and a photo of a framed build.">
+        </a>
+        <h3>Colby Gill Construction</h3>
+        <p class="lede">A builder and carpenter in Southeast Georgia. A clean site built around free estimates, with a project gallery and a clear look at how Colby works.</p>
+        <div class="feats"><span>Free estimate requests</span><span>Project gallery</span><span>How-we-work steps</span><span>Click-to-call</span></div>
+        <a class="more" href="https://colbygillconstruction.com/" target="_blank" rel="noopener">Visit the live site <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
     </div>
   </div>
 </section>
