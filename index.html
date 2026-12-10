@@ -110,6 +110,14 @@
   .card li{display:flex;align-items:baseline;gap:9px}
   .card li::before{content:"";width:14px;height:14px;flex:none;transform:translateY(2px);background:var(--accent);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
   .pkg{display:flex;flex-direction:column}
+  .host-band{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:24px;align-items:center;margin-top:22px}
+  .host-band .ico{margin:0}
+  .host-band h3{margin-bottom:4px}
+  .host-price{text-align:right;white-space:nowrap}
+  .host-price b{font-size:2rem;font-weight:800;letter-spacing:-.02em}
+  .host-price span{color:var(--muted)}
+  .host-price small{display:block;color:var(--muted);font-size:.82rem}
+  @media(max-width:760px){.host-band{grid-template-columns:minmax(0,1fr);gap:16px}.host-price{text-align:left}.host-band .btn{justify-self:start}}
   .pkg .from{margin:4px 0 6px;color:var(--muted);font-size:.9rem}
   .pkg .from b{font-size:2rem;font-weight:800;color:var(--text);letter-spacing:-.02em;margin-left:2px}
   .pkg .from b.q{font-size:1.5rem}
@@ -259,6 +267,16 @@
         <ul><li>Online store or booking</li><li>Custom features</li><li>Ongoing updates</li></ul>
         <a class="btn ghost" href="start.html?package=custom">Get a quote</a>
       </div>
+    </div>
+
+    <div class="card host-band">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg></div>
+      <div class="host-copy">
+        <h3>Already have a website?</h3>
+        <p>We'll host the site you already have and take care of your domain, so it stays online, secure and renewed. No rebuild needed.</p>
+      </div>
+      <div class="host-price"><b>$20</b><span>/mo</span><small>hosting + domain</small></div>
+      <a class="btn" href="start.html?package=hosting">Host my site</a>
     </div>
   </div>
 </section>

@@ -18,11 +18,11 @@
   body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:820px;margin:0 auto;padding:0 22px}
-  h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15}
+  h1,h2,h3{font-family:Inter,system-ui,sans-serif;line-height:1.15}
 
   nav{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   nav .wrap{max-width:1100px;display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-family:"Space Grotesk";font-weight:700;font-size:1.25rem;letter-spacing:.5px}
+  .logo{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:1.25rem;letter-spacing:.5px}
   .logo span{color:var(--accent)}
   .links{display:flex;gap:26px;font-size:.95rem;color:var(--muted)}
   .links a:hover,.links a.on{color:var(--text)}
@@ -42,7 +42,7 @@
 
   form{padding:10px 0 80px}
   fieldset{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:26px;margin-bottom:20px}
-  legend{font-family:"Space Grotesk";font-weight:700;font-size:1.15rem;padding:0 8px;display:flex;align-items:center;gap:10px}
+  legend{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:1.15rem;padding:0 8px;display:flex;align-items:center;gap:10px}
   legend b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem}
   .hint{color:var(--muted);font-size:.9rem;margin:4px 0 16px}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -69,12 +69,12 @@
   .chips input:focus-visible + span{outline:2px solid var(--accent2);outline-offset:2px}
 
   /* package cards */
-  .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
   @media(max-width:620px){.pkgs{grid-template-columns:1fr}}
   .pkgs label{cursor:pointer}
   .pkgs input{position:absolute;opacity:0;pointer-events:none}
   .pkgs .card{display:block;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel2);height:100%;transition:all .15s}
-  .pkgs .card strong{display:block;font-family:"Space Grotesk";font-size:1.02rem}
+  .pkgs .card strong{display:block;font-family:Inter,system-ui,sans-serif;font-size:1.02rem}
   .pkgs .card small{color:var(--muted);font-size:.85rem}
   .pkgs input:checked + .card{border-color:var(--accent);background:rgba(255,122,26,.12)}
 
@@ -175,13 +175,14 @@
           <label><input type="radio" name="Domain plan" value="Register it for me" checked><span>Register it for me</span></label>
           <label><input type="radio" name="Domain plan" value="I already own it"><span>I already own this domain</span></label>
         </div>
-        <p class="hint" id="payNote" style="margin:10px 0 0">.com domains are $19.99/yr and are added to your checkout. For other endings we'll email you a price and payment link. If your domain turns out to be taken, we'll help you pick another or refund you.</p>
+        <p class="hint" id="payNote" style="margin:10px 0 0">.com domains are $19.99/yr and are added to your checkout (included with the Hosting plan). For other endings we'll email you a price and payment link. If your domain turns out to be taken, we'll help you pick another or refund you.</p>
       </div>
       <div class="f">
         <label class="l">Package</label>
         <div class="pkgs">
           <label><input type="radio" name="Package" value="Starter Site"><span class="card"><strong>Starter · from $119</strong><small>One clean page to get found</small></span></label>
           <label><input type="radio" name="Package" value="Business Site" checked><span class="card"><strong>Business · from $399</strong><small>Several pages for a local business</small></span></label>
+          <label><input type="radio" name="Package" value="Hosting only"><span class="card"><strong>Hosting · $20/mo</strong><small>Host the site you already have, plus your domain</small></span></label>
           <label><input type="radio" name="Package" value="Custom Build"><span class="card"><strong>Custom · get a quote</strong><small>Store, booking, or something bigger</small></span></label>
         </div>
       </div>
@@ -330,7 +331,7 @@
       </div>
       <div class="f">
         <label class="l">After launch</label>
-        <p class="hint" style="margin:0">Every site includes a monthly plan (<strong style="color:var(--text)">$30/month</strong> for Starter, <strong style="color:var(--text)">$70/month</strong> for Business): hosting, security, and small updates whenever you need them. It's set up in the same checkout as your build and the first monthly charge comes 30 days later, while we build your site.</p>
+        <p class="hint" style="margin:0">Every site includes a monthly plan (<strong style="color:var(--text)">$30/month</strong> for Starter, <strong style="color:var(--text)">$70/month</strong> for Business): hosting, security, and small updates whenever you need them. It's set up in the same checkout as your build and the first monthly charge comes 30 days later, while we build your site. Already have a site? Our Hosting plan is <strong style="color:var(--text)">$20/month</strong>, domain included, starting today.</p>
       </div>
       <div class="f"><label class="l" for="notes">Anything else we should know?</label><textarea id="notes" name="Other notes"></textarea></div>
     </fieldset>
@@ -382,7 +383,9 @@ const CHECKOUTS = {
   starterCom: { url: "https://buy.stripe.com/3cIcN5fUA4oVb6D9Ml5sA03", today: 138.99, monthly: 30, label: "Starter build + .com domain" },
   business:   { url: "https://buy.stripe.com/eVq3cv8s86x33EbcYx5sA04", today: 399.00, monthly: 70, label: "Business build" },
   businessCom:{ url: "https://buy.stripe.com/cNi9AT5fW3kR0rZ2jT5sA05", today: 418.99, monthly: 70, label: "Business build + .com domain" },
-  domainOnly: { url: "https://buy.stripe.com/9B6fZh5fWf3z7Urf6F5sA01", today: 19.99,  monthly: 0,  label: ".com domain" }  // Custom builds: quote first
+  domainOnly: { url: "https://buy.stripe.com/9B6fZh5fWf3z7Urf6F5sA01", today: 19.99,  monthly: 0,  label: ".com domain" },  // Custom builds: quote first
+  // Hosting only: for a site they already have. $20/month with their domain included, first month charged today.
+  hosting:    { url: "https://buy.stripe.com/9B600j6k0cVrfmT0bL5sA06", today: 20.00,  monthly: 20, label: "first month of hosting + domain", startsToday: true }
 };
 
 /* ==================================== */
@@ -464,6 +467,7 @@ function pickCheckout(){
   const com = /\.com$/.test(cleanDomain()) && plan && plan.value === "Register it for me";
   if (pkg.startsWith("Starter"))  return CHECKOUTS[com ? "starterCom" : "starter"];
   if (pkg.startsWith("Business")) return CHECKOUTS[com ? "businessCom" : "business"];
+  if (pkg.startsWith("Hosting"))  return CHECKOUTS.hosting;   // domain is included in the plan
   return com ? CHECKOUTS.domainOnly : null;
 }
 
@@ -473,7 +477,8 @@ function updatePaySummary(){
   const c = pickCheckout();
   const pkg = (form.querySelector('input[name="Package"]:checked') || {}).value || "";
   let t;
-  if (c && c.monthly) t = "After you send this, you'll pay " + usd(c.today) + " today (" + c.label + ") on Stripe's secure checkout. Your " + usd(c.monthly) + "/month plan starts 30 days later.";
+  if (c && c.startsToday) t = "After you send this, you'll pay " + usd(c.today) + " today for your " + c.label + " on Stripe's secure checkout. It then renews at " + usd(c.monthly) + "/month.";
+  else if (c && c.monthly) t = "After you send this, you'll pay " + usd(c.today) + " today (" + c.label + ") on Stripe's secure checkout. Your " + usd(c.monthly) + "/month plan starts 30 days later.";
   else if (c) t = "After you send this, you'll pay " + usd(c.today) + " for your .com domain. We'll send your custom quote separately.";
   else t = pkg.startsWith("Custom") ? "Nothing is charged today. We'll send you a custom quote." : "";
   $("paySummary").textContent = t;
