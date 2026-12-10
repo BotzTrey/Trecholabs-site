@@ -89,6 +89,8 @@
   .btn:disabled{opacity:.6;cursor:wait}
   .submit{text-align:center}
   .submit p{color:var(--muted);font-size:.85rem;margin-top:12px}
+  .submit .pay-summary{color:var(--text);font-size:.95rem;max-width:520px;margin:0 auto 16px}
+  .submit .pay-summary:empty{display:none}
   .err{color:var(--bad);font-size:.9rem;margin-top:12px;min-height:1.2em}
 
   .done{display:none;text-align:center;padding:70px 0 100px}
@@ -173,7 +175,7 @@
           <label><input type="radio" name="Domain plan" value="Register it for me" checked><span>Register it for me</span></label>
           <label><input type="radio" name="Domain plan" value="I already own it"><span>I already own this domain</span></label>
         </div>
-        <p class="hint" id="payNote" style="margin:10px 0 0">For .com domains ($19.99/yr) you'll pay on Stripe's secure checkout right after you send this. For other endings we'll email you a payment link. If your domain turns out to be taken, we'll help you pick another or refund you.</p>
+        <p class="hint" id="payNote" style="margin:10px 0 0">.com domains are $19.99/yr and are added to your checkout. For other endings we'll email you a price and payment link. If your domain turns out to be taken, we'll help you pick another or refund you.</p>
       </div>
       <div class="f">
         <label class="l">Package</label>
@@ -328,7 +330,7 @@
       </div>
       <div class="f">
         <label class="l">After launch</label>
-        <p class="hint" style="margin:0">Every site includes a monthly plan (<strong style="color:var(--text)">$50/month</strong> for Starter, <strong style="color:var(--text)">$70/month</strong> for Business): hosting, security, and small updates whenever you need them. We'll set that up with you once your site is approved, so nothing is charged for it today.</p>
+        <p class="hint" style="margin:0">Every site includes a monthly plan (<strong style="color:var(--text)">$30/month</strong> for Starter, <strong style="color:var(--text)">$70/month</strong> for Business): hosting, security, and small updates whenever you need them. It's set up in the same checkout as your build and the first monthly charge comes 30 days later, while we build your site.</p>
       </div>
       <div class="f"><label class="l" for="notes">Anything else we should know?</label><textarea id="notes" name="Other notes"></textarea></div>
     </fieldset>
@@ -337,6 +339,7 @@
     <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
     <div class="submit">
+      <p class="pay-summary" id="paySummary" aria-live="polite"></p>
       <button class="btn" type="submit" id="submitBtn">Send my website details</button>
       <div class="err" id="err"></div>
       <p>We'll review everything and reach out within 1–2 business days.</p>
@@ -349,8 +352,8 @@
   <h2>Got it, thank you!</h2>
   <p id="doneMsg">Your website details were sent. We'll look everything over and reach out within 1–2 business days to talk next steps.</p>
   <div id="payStep" style="display:none;margin:0 auto 26px;max-width:460px">
-    <p style="margin-bottom:14px"><b style="color:var(--text)">Last step:</b> grab your domain before someone else does. Taking you to secure checkout…</p>
-    <a class="btn" id="payBtn" href="#">Pay $19.99 for your domain</a>
+    <p style="margin-bottom:14px" id="payMsg"><b style="color:var(--text)">Last step:</b> secure checkout. Taking you there now…</p>
+    <a class="btn" id="payBtn" href="#">Continue to checkout</a>
   </div>
   <a class="btn ghost" href="index.html" id="homeBtn">Back to home</a>
 </div>
@@ -371,10 +374,16 @@ const CONTACT_EMAIL = "trecholabs@gmail.com";
 // The very first submission sends an "Activate form" email to CONTACT_EMAIL. Click it once and you're set.
 const USE_FORMSUBMIT = true;
 
-// Stripe Payment Link for one year of .com domain registration ($19.99, fixed price).
-// Paste the buy.stripe.com link here. Leave empty to skip the payment step.
-const DOMAIN_PAY_URL = "https://buy.stripe.com/9B6fZh5fWf3z7Urf6F5sA01";
-const DOMAIN_PRICE_TEXT = "$19.99";
+// Stripe checkouts. Each package link charges the build today and starts the monthly
+// plan with a 30-day free trial, so the first monthly charge comes 30 days later.
+// "...Com" links also include one year of .com registration ($19.99).
+const CHECKOUTS = {
+  starter:    { url: "https://buy.stripe.com/aFadR98s81cJcaH6A95sA02", today: 119.00, monthly: 30, label: "Starter build" },
+  starterCom: { url: "https://buy.stripe.com/3cIcN5fUA4oVb6D9Ml5sA03", today: 138.99, monthly: 30, label: "Starter build + .com domain" },
+  business:   { url: "https://buy.stripe.com/eVq3cv8s86x33EbcYx5sA04", today: 399.00, monthly: 70, label: "Business build" },
+  businessCom:{ url: "https://buy.stripe.com/cNi9AT5fW3kR0rZ2jT5sA05", today: 418.99, monthly: 70, label: "Business build + .com domain" },
+  domainOnly: { url: "https://buy.stripe.com/9B6fZh5fWf3z7Urf6F5sA01", today: 19.99,  monthly: 0,  label: ".com domain" }  // Custom builds: quote first
+};
 
 /* ==================================== */
 
@@ -444,15 +453,37 @@ function validate(){
   return "";
 }
 
-function needsDomainPayment(){
-  const plan = form.querySelector('input[name="Domain plan"]:checked');
-  const d = $("domain").value.trim().toLowerCase().replace(/\/.*$/, "");
-  // The $19.99 checkout is only for .com; other endings get an emailed payment link
-  return !!(DOMAIN_PAY_URL && /\.com$/.test(d) && plan && plan.value === "Register it for me");
+function cleanDomain(){
+  return $("domain").value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
 }
 
-function payLink(){
-  const u = new URL(DOMAIN_PAY_URL);
+// Which checkout fits what they picked (null = nothing to pay today)
+function pickCheckout(){
+  const plan = form.querySelector('input[name="Domain plan"]:checked');
+  const pkg = (form.querySelector('input[name="Package"]:checked') || {}).value || "";
+  const com = /\.com$/.test(cleanDomain()) && plan && plan.value === "Register it for me";
+  if (pkg.startsWith("Starter"))  return CHECKOUTS[com ? "starterCom" : "starter"];
+  if (pkg.startsWith("Business")) return CHECKOUTS[com ? "businessCom" : "business"];
+  return com ? CHECKOUTS.domainOnly : null;
+}
+
+const usd = n => "$" + n.toFixed(2).replace(/\.00$/, "");
+
+function updatePaySummary(){
+  const c = pickCheckout();
+  const pkg = (form.querySelector('input[name="Package"]:checked') || {}).value || "";
+  let t;
+  if (c && c.monthly) t = "After you send this, you'll pay " + usd(c.today) + " today (" + c.label + ") on Stripe's secure checkout. Your " + usd(c.monthly) + "/month plan starts 30 days later.";
+  else if (c) t = "After you send this, you'll pay " + usd(c.today) + " for your .com domain. We'll send your custom quote separately.";
+  else t = pkg.startsWith("Custom") ? "Nothing is charged today. We'll send you a custom quote." : "";
+  $("paySummary").textContent = t;
+  $("submitBtn").textContent = c ? "Send details & continue to payment" : "Send my website details";
+}
+form.addEventListener("change", updatePaySummary);
+$("domain").addEventListener("input", updatePaySummary);
+
+function payLink(c){
+  const u = new URL(c.url);
   const email = $("email").value.trim();
   if (email) u.searchParams.set("prefilled_email", email);
   // Stripe only allows letters, numbers, - and _ here, so joes.com becomes joes_com
@@ -466,16 +497,18 @@ function showDone(msg){
   $("done").style.display = "block";
   if (msg) $("doneMsg").textContent = msg;
   window.scrollTo({top:0, behavior:"smooth"});
-  if (needsDomainPayment()){
-    const link = payLink();
-    const d = $("domain").value.trim();
+  const c = pickCheckout();
+  if (c){
+    const link = payLink(c);
     $("payBtn").href = link;
-    $("payBtn").textContent = "Pay " + DOMAIN_PRICE_TEXT + " for " + d;
+    $("payBtn").textContent = "Pay " + usd(c.today) + " and get started";
     $("payStep").style.display = "block";
     $("homeBtn").style.display = "none";
     setTimeout(() => { location.href = link; }, 2500);
   }
 }
+
+updatePaySummary();
 
 form.addEventListener("submit", async e => {
   e.preventDefault();
