@@ -1,4 +1,4 @@
-/* Trecho Labs: dark-mode toggle + fade-in on scroll. Shared by every page. */
+/* Trecho Labs: dark-mode toggle + mobile menu. Shared by every page. */
 (function(){
   var root = document.documentElement;
   root.classList.add("js");
@@ -38,19 +38,29 @@
       });
       paint();
       right.appendChild(b);
+
+      // phone menu: the links are hidden under 640px, so give them a toggle
+      if (links){
+        var navEl = nav.parentElement;
+        links.id = links.id || "site-links";
+        var m = document.createElement("button");
+        m.className = "menu-btn"; m.type = "button";
+        m.setAttribute("aria-controls", links.id);
+        var OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+        var CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+        var setMenu = function(open){
+          navEl.classList.toggle("open", open);
+          m.innerHTML = open ? CLOSE : OPEN;
+          m.setAttribute("aria-expanded", open ? "true" : "false");
+          m.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        };
+        m.addEventListener("click", function(){ setMenu(!navEl.classList.contains("open")); });
+        links.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+        document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
+        setMenu(false);
+        right.appendChild(m);
+      }
     }
 
-    // fade sections in as they scroll into view
-    var els = document.querySelectorAll(".reveal, section .card, section .sec-head, section .pbox, section .step, section details, fieldset");
-    if (!("IntersectionObserver" in window)) { els.forEach(function(e){ e.classList.add("in"); }); return; }
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { threshold: .12, rootMargin: "0px 0px -40px 0px" });
-    els.forEach(function(e, i){
-      e.classList.add("reveal");
-      var sib = e.parentElement ? [].indexOf.call(e.parentElement.children, e) : 0;
-      e.style.transitionDelay = Math.min(sib, 5) * 70 + "ms";
-      io.observe(e);
-    });
   });
 })();

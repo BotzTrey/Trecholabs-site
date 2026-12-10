@@ -63,7 +63,8 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:border-color .2s,transform .2s}
   .card:hover{border-color:rgba(255,122,26,.45);transform:translateY(-3px)}
-  .card .ico{font-size:1.6rem;margin-bottom:12px}
+  .card .ico{width:52px;height:52px;border-radius:14px;background:var(--tint);color:var(--accent);display:grid;place-items:center;margin-bottom:18px}
+  .card .ico svg{width:26px;height:26px}
   .card h3{font-size:1.15rem;margin-bottom:8px}
   .card p{color:var(--muted);font-size:.95rem}
   .alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -85,7 +86,8 @@
   .tier .amt{font-family:"Space Grotesk";font-weight:700;font-size:1.8rem;color:var(--accent);margin-bottom:4px}
   .tier ul{list-style:none;margin:12px 0 20px;color:var(--muted);font-size:.93rem;flex:1}
   .tier li{padding:4px 0}
-  .tier li::before{content:"✓ ";color:var(--accent)}
+  .tier li{display:flex;align-items:baseline;gap:9px}
+  .tier li::before{content:"";width:14px;height:14px;flex:none;transform:translateY(2px);background:var(--accent);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
   .tier.pop{border-color:rgba(255,122,26,.55)}
   .tier .badge{align-self:flex-start;font-size:.72rem;background:var(--accent);color:var(--on-accent);font-weight:600;padding:3px 9px;border-radius:99px;margin-bottom:10px}
 
@@ -157,7 +159,6 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="tag">Help us reach the goal</div>
       <h1>A thermal drone<br>that's <em>actually affordable.</em></h1>
       <p>Pro thermal drones cost thousands. We're building one in the USA that costs far less, runs on the Milwaukee or DeWalt batteries already in your truck, and is made for spotting animals. Help us hit our goal and we start manufacturing.</p>
       <a href="#support" class="btn">Support the build</a>
@@ -186,10 +187,10 @@
       <p>Built to order, one at a time, by hand.</p>
     </div>
     <div class="grid">
-      <div class="card"><div class="ico">🔥</div><h3>Thermal camera</h3><p>See heat signatures day or night. Built for finding deer, hogs, and lost animals.</p></div>
-      <div class="card"><div class="ico">🔋</div><h3>Tool batteries</h3><p>Swap in Milwaukee or DeWalt packs. No pricey proprietary batteries.</p></div>
-      <div class="card"><div class="ico">🎮</div><h3>Custom remote</h3><p>The screen sits up high, above the thumb sticks, so your eyes stay up.</p></div>
-      <div class="card"><div class="ico">🇺🇸</div><h3>Made in the USA</h3><p>Designed and assembled here, one drone at a time.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-10-2 2-2.5 4-2.5 6-1-.8-1.8-2-2-3.5C8 9.500 5 12 5 15a7 7 0 0 0 7 7z"/></svg></div><h3>Thermal camera</h3><p>See heat signatures day or night. Built for finding deer, hogs, and lost animals.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4"/></svg></div><h3>Tool batteries</h3><p>Swap in Milwaukee or DeWalt packs. No pricey proprietary batteries.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="3"/><rect x="7" y="3" width="10" height="6" rx="1"/><circle cx="8" cy="14.5" r="1.5"/><circle cx="16" cy="14.5" r="1.5"/></svg></div><h3>Custom remote</h3><p>The screen sits up high, above the thumb sticks, so your eyes stay up.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg></div><h3>Made in the USA</h3><p>Designed and assembled here, one drone at a time.</p></div>
     </div>
   </div>
 </section>
@@ -234,7 +235,6 @@
     <div class="builder">
       <div class="avatar" id="avatar"></div>
       <div>
-        <div class="tag">Who's building it</div>
         <h2 id="builderName"></h2>
         <p>I spent the last three years playing professional baseball. Now I'm studying computer science and building things, and this drone is the one I'm most excited about.</p>
         <p>I wanted a thermal drone for spotting animals, and everything good cost thousands and ran on expensive proprietary batteries. So I'm building my own here in Georgia, one at a time, and running it off the Milwaukee and DeWalt packs people already have.</p>
@@ -289,7 +289,7 @@
         <div><span>Testing &amp; replacement parts</span><span>R&amp;D</span></div>
       </div>
       <div class="card">
-        <div class="ico">📬</div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
         <h3>Stay in the loop</h3>
         <p>Want updates on test flights, or to be first in line when drones are for sale? Send a message and you're on the list.</p>
         <a class="btn ghost" id="listBtn" href="#" style="margin-top:16px">Get updates</a>
@@ -335,7 +335,7 @@
 <footer>
   <div class="wrap">
     <div>© <span id="yr"></span> Trecho Labs</div>
-    <div><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="index.html">Websites &amp; Domains</a></div>
+    <div><a href="index.html#search">Domains</a> · <a href="index.html#websites">Websites</a> · <a href="start.html">Start a site</a> · <a href="drones.html">Drones</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
   </div>
 </footer>
 
@@ -386,6 +386,16 @@ const pct = GOAL > 0 ? Math.min(100, Math.round(RAISED / GOAL * 100)) : 0;
 $("pct").textContent = pct + "%";
 requestAnimationFrame(() => setTimeout(() => $("fill").style.width = Math.max(pct, 2) + "%", 150));
 $("ifNotMet").textContent = IF_GOAL_NOT_MET;
+
+// Before the first donation, lead with the goal instead of "$0 raised, 0 supporters"
+if (RAISED === 0){
+  $("raised").textContent = money(GOAL);
+  const of = document.querySelector(".goal .of");
+  of.textContent = "goal to start the first production run. Be one of the first supporters.";
+  of.style.margin = "4px 0 22px";
+  document.querySelector(".goal .bar").style.display = "none";
+  document.querySelector(".goal .stats").style.display = "none";
+}
 
 $("proPrice").textContent = PRO_PRICE_TEXT;
 $("ourPrice").textContent = OUR_PRICE_TEXT;

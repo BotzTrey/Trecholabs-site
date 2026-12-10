@@ -3,14 +3,17 @@
 
 :root{
   --bg:#f8f9fa; --panel:#ffffff; --panel2:#f2f4f6; --line:#e5e8ec;
-  --text:#2a2e33; --muted:#5f6670; --muted2:#9aa1ab;
-  --accent:#ff6c00; --accent2:#ff8a33; --on-accent:#ffffff;
+  --text:#2a2e33; --muted:#5f6670; --muted2:#6b737e;
+  --accent:#ff6c00; --accent2:#ff8a33; --on-accent:#1c1206;
+  --accent-text:#e05a00; /* large orange text on light backgrounds (3:1+) */
   --tint:rgba(255,108,0,.08); --tint2:rgba(255,108,0,.16);
   --ok:#15803d; --bad:#dc2626; --warn:#b45309;
   --navbg:rgba(248,249,250,.86);
   --shadow:0 1px 2px rgba(16,24,40,.04), 0 12px 32px rgba(16,24,40,.07);
   --shadow-lg:0 2px 4px rgba(16,24,40,.05), 0 24px 48px rgba(16,24,40,.10);
   --radius:20px;
+  --accent-ink:#c2410c;   /* orange dark enough for small text on light backgrounds */
+  --check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   color-scheme:light;
 }
 :root[data-theme="dark"]{
@@ -22,6 +25,8 @@
   --navbg:rgba(11,15,20,.86);
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.25);
   --shadow-lg:0 2px 4px rgba(0,0,0,.3), 0 24px 48px rgba(0,0,0,.35);
+  --accent-ink:#ff9a52;
+  --accent-text:#ff8a33;
   color-scheme:dark;
 }
 
@@ -50,10 +55,10 @@ nav{background:var(--navbg) !important;border-bottom:1px solid var(--line) !impo
 .btn{border-radius:999px !important;background:var(--accent);color:var(--on-accent) !important;font-weight:700;box-shadow:0 6px 18px rgba(255,108,0,.25);transition:transform .15s,box-shadow .2s,background .2s !important}
 .btn:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,108,0,.32)}
 .btn.ghost{background:var(--panel) !important;color:var(--text) !important;border:1px solid var(--line) !important;box-shadow:var(--shadow)}
-.btn.ghost:hover{border-color:var(--accent) !important;color:var(--accent) !important}
+.btn.ghost:hover{border-color:var(--accent) !important;color:var(--accent-ink) !important}
 
 /* chips / tags */
-.tag{background:var(--tint);border:1px solid var(--tint2) !important;color:var(--accent) !important;font-weight:600}
+.tag{background:var(--tint);border:1px solid var(--tint2) !important;color:var(--accent-ink) !important;font-weight:600}
 
 /* cards */
 .card,fieldset,.goal,.pbox,details,.spec{background:var(--panel) !important;border:1px solid var(--line) !important;border-radius:var(--radius) !important;box-shadow:var(--shadow)}
@@ -84,7 +89,28 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent) !important;bo
 .hero{background:radial-gradient(ellipse 55% 55% at 80% 10%,var(--tint2),transparent 70%) !important}
 footer{background:var(--panel)}
 
-/* scroll reveal (content stays visible if JS is off) */
-.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-.js .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+/* browser surfaces */
+::selection{background:var(--tint2);color:var(--text)}
+input,textarea{caret-color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible,.btn:focus-visible{outline:2.5px solid var(--accent-ink);outline-offset:3px;border-radius:12px}
+.btn:focus-visible{border-radius:999px}
+p a,li a,.doc a{text-underline-offset:3px}
+
+/* small orange text that must stay readable */
+.promo-arrow,.pstep a,.mo b,.price small,.hint a,.doc a{color:var(--accent-ink) !important}
+.arr{width:1em;height:1em;vertical-align:-.15em;margin-left:4px;transition:transform .2s}
+a:hover .arr{transform:translateX(3px)}
+
+/* mobile menu */
+.menu-btn{display:none;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+.menu-btn svg{width:18px;height:18px}
+@media(max-width:640px){
+  .menu-btn{display:inline-grid}
+  nav.open .links{display:flex !important;align-items:stretch;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px 22px 16px;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  nav.open .links a{padding:13px 0;border-bottom:1px solid var(--line);color:var(--text);text-align:left;font-size:1.02rem}
+  nav.open .links a:last-child{border-bottom:none}
+}
+
+/* orange text: deep enough to read on light backgrounds */
+.hero h1 em,.sec-head h2 em,.tier .amt,.pbox.ours .amt,.avatar{color:var(--accent-text) !important}
+.step .when,.badge-text{color:var(--accent-ink) !important}

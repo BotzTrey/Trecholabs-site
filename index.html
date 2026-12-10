@@ -49,7 +49,8 @@
   .hint{font-size:.88rem;color:var(--muted);margin:12px 0 0 20px}
   .msg{margin:10px 0 0 20px;color:var(--bad);font-size:.92rem;min-height:1.2em}
   .trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;color:var(--muted);font-size:.9rem}
-  .trust span::before{content:"✓";color:var(--accent);font-weight:700;margin-right:7px}
+  .trust span{display:inline-flex;align-items:center;gap:7px}
+  .trust span::before{content:"";width:14px;height:14px;flex:none;background:var(--accent);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
 
   /* results */
   #results{max-width:560px;margin-top:14px;display:flex;flex-direction:column;gap:10px}
@@ -80,7 +81,8 @@
   .mock .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
   .mock .tiles b{height:54px;border-radius:10px;background:var(--panel2);display:block}
   .float{position:absolute;display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow-lg);animation:bob 6s ease-in-out infinite}
-  .float .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+  .float .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+  .float .ic svg{width:18px;height:18px}
   .float strong{display:block;font-size:.88rem}
   .float small{color:var(--muted);font-size:.76rem}
   .f1{top:28px;right:0}
@@ -90,13 +92,6 @@
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
   @media(prefers-reduced-motion:reduce){.float{animation:none}}
 
-  /* highlights strip */
-  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel2)}
-  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
-  @media(max-width:700px){.strip .wrap{grid-template-columns:repeat(2,1fr)}}
-  .strip div div{padding:30px 10px}
-  .strip b{display:block;font-size:1.9rem;font-weight:800;color:var(--accent);letter-spacing:-.02em}
-  .strip span{color:var(--muted);font-size:.92rem}
 
   /* sections */
   section{padding:96px 0}
@@ -112,7 +107,8 @@
   .card p{color:var(--muted);font-size:.97rem}
   .card ul{list-style:none;margin:16px 0 22px;color:var(--muted);font-size:.94rem}
   .card li{padding:5px 0}
-  .card li::before{content:"✓";color:var(--accent);font-weight:700;margin-right:9px}
+  .card li{display:flex;align-items:baseline;gap:9px}
+  .card li::before{content:"";width:14px;height:14px;flex:none;transform:translateY(2px);background:var(--accent);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
   .pkg{display:flex;flex-direction:column}
   .pkg .from{margin:4px 0 6px;color:var(--muted);font-size:.9rem}
   .pkg .from b{font-size:2rem;font-weight:800;color:var(--text);letter-spacing:-.02em;margin-left:2px}
@@ -143,13 +139,14 @@
   .bh .top .nav{display:flex;gap:12px;opacity:.85}
   @media(max-width:520px){.bh .top .nav{display:none}}
   .bh .tl{position:absolute;left:0;right:0;bottom:8%;text-align:center}
-  .bh .tl h4{font-size:clamp(.9rem,2.4vw,1.5rem);font-weight:800;letter-spacing:.02em}
+  .bh .tl .h{font-size:clamp(.9rem,2.4vw,1.5rem);font-weight:800;letter-spacing:.02em}
   .bh .tl p{font-size:clamp(.45rem,1vw,.65rem);letter-spacing:.28em;color:#26a69a;margin-top:6px;font-weight:700}
   .work h3{font-size:clamp(1.5rem,3vw,2rem);margin:6px 0 12px}
   .work .lede{color:var(--muted);margin-bottom:18px}
   .feats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
   .feats span{font-size:.86rem;padding:6px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--text)}
-  .feats span::before{content:"✓";color:var(--accent);font-weight:700;margin-right:6px}
+  .feats span{display:inline-flex;align-items:center;gap:6px}
+  .feats span::before{content:"";width:12px;height:12px;flex:none;background:var(--accent);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
   /* process */
   .process{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
   .process::before{content:"";position:absolute;top:32px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--tint2),var(--accent),var(--tint2))}
@@ -182,7 +179,7 @@
 </head>
 <body>
 
-<a class="promo" href="drones.html"><span class="promo-new">New</span> We also build drones. Check out <b>Trecho Drones</b>, affordable US-made thermal drones <span class="promo-arrow">&rarr;</span></a>
+<a class="promo" href="drones.html"><span class="promo-new">New</span> We also build drones. Check out <b>Trecho Drones</b>, affordable US-made thermal drones <span class="promo-arrow"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 
 <nav>
   <div class="wrap">
@@ -202,7 +199,6 @@
 <header class="hero" id="search">
   <div class="wrap hero-grid">
     <div>
-      <div class="tag">Free domain search, no sign-up</div>
       <h1>Find your domain.<br>We'll <em>build</em> your website.</h1>
       <p class="lede">Search any name to see if it's available and what it costs. When you find the one, Trecho Labs builds your whole website around it.</p>
 
@@ -210,11 +206,11 @@
         <input id="q" type="text" placeholder="yourbusiness.com" aria-label="Search for a domain">
         <button class="btn" type="submit">Search</button>
       </form>
-      <div class="hint">Type a name or a full domain. We'll check the popular endings too.</div>
+      <div class="hint">Free, no sign-up. Type a name or a full domain and we'll check the popular endings too.</div>
       <div class="msg" id="msg"></div>
       <div id="results"></div>
 
-      <div class="trust"><span>Mobile-friendly</span><span>Built in Georgia</span><span>You approve before launch</span></div>
+      <div class="trust"><span>.com domains $19.99/yr</span><span>Mobile-friendly</span><span>Built in Georgia</span><span>You approve before launch</span></div>
     </div>
 
     <div class="art" aria-hidden="true">
@@ -229,21 +225,11 @@
           <div class="tiles"><b></b><b></b><b></b></div>
         </div>
       </div>
-      <div class="float f1"><div class="ic">✓</div><div><strong>yourbusiness.com</strong><small>Available · $19.99/yr</small></div></div>
-      <div class="float f2"><div class="ic">★</div><div><strong>Your site is live</strong><small>Looks great on every phone</small></div></div>
+      <div class="float f1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><div><strong>yourbusiness.com</strong><small>Available · $19.99/yr</small></div></div>
+      <div class="float f2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div><div><strong>Your site is live</strong><small>Looks great on every phone</small></div></div>
     </div>
   </div>
 </header>
-
-<!-- HIGHLIGHTS -->
-<div class="strip">
-  <div class="wrap">
-    <div><b>$19.99</b><span>.com domains per year</span></div>
-    <div><b>Free</b><span>domain search</span></div>
-    <div><b>5 min</b><span>to tell us what you want</span></div>
-    <div><b>100%</b><span>mobile-friendly</span></div>
-  </div>
-</div>
 
 <!-- WEBSITES -->
 <section id="websites">
@@ -297,17 +283,16 @@
           <div class="ring r1"></div><div class="ring r2"></div>
           <div class="ring r3"><b>BWC</b></div>
           <div class="top"><span>BIRDHOUSE</span><span class="nav"><span>SCHEDULE</span><span>LESSONS</span><span>DONATE</span></span><span class="reg">REGISTER</span></div>
-          <div class="tl"><h4>EXPECT TO WIN.</h4><p>FOLKSTYLE · FREESTYLE · GRECO</p></div>
+          <div class="tl"><div class="h">EXPECT TO WIN.</div><p>FOLKSTYLE · FREESTYLE · GRECO</p></div>
         </div>
       </a>
       <div>
-        <div class="tag">Youth sports club · Land O' Lakes, FL</div>
         <h3>Birdhouse Wrestling Club</h3>
-        <p class="lede">A nonprofit wrestling club needed one place for parents to sign kids up, find practice, book lessons and support the team. We designed, built and host their site, and keep it updated for them.</p>
+        <p class="lede">A nonprofit youth wrestling club in Land O' Lakes, Florida needed one place for parents to sign kids up, find practice, book lessons and support the team. We designed, built and host their site, and keep it updated for them.</p>
         <div class="feats">
           <span>Online registration</span><span>Practice schedule</span><span>Private lesson requests</span><span>Stripe donations</span><span>Map &amp; directions</span><span>Mobile-friendly</span>
         </div>
-        <a class="btn ghost" href="https://birdhousewrestlingclub.com" target="_blank" rel="noopener">Visit the live site &rarr;</a>
+        <a class="btn ghost" href="https://birdhousewrestlingclub.com" target="_blank" rel="noopener">Visit the live site <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </div>
@@ -346,7 +331,7 @@
 <footer>
   <div class="wrap">
     <div>© <span id="yr"></span> Trecho Labs</div>
-    <div><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="start.html">Start a site</a> · <a href="drones.html">Drones</a> · <a href="#search">Domains</a></div>
+    <div><a href="index.html#search">Domains</a> · <a href="index.html#websites">Websites</a> · <a href="start.html">Start a site</a> · <a href="drones.html">Drones</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
   </div>
 </footer>
 

@@ -92,7 +92,8 @@
   .err{color:var(--bad);font-size:.9rem;margin-top:12px;min-height:1.2em}
 
   .done{display:none;text-align:center;padding:70px 0 100px}
-  .done .ico{font-size:3rem;margin-bottom:10px}
+  .done .ico{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--tint);color:var(--ok);display:grid;place-items:center}
+  .done .ico svg{width:34px;height:34px}
   .done h2{font-size:2rem;margin-bottom:10px}
   .done p{color:var(--muted);max-width:480px;margin:0 auto 24px}
 
@@ -122,9 +123,8 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="tag">Takes about 5 minutes</div>
     <h1>Tell us about <em>your website.</em></h1>
-    <p>The more you share, the closer the first draft will be to what you're picturing. Skip anything you're not sure about, and we'll figure it out together.</p>
+    <p>It takes about five minutes. The more you share, the closer the first draft will be to what you're picturing. Skip anything you're not sure about, and we'll figure it out together.</p>
   </div>
 </header>
 
@@ -345,7 +345,7 @@
 </div>
 
 <div class="wrap done" id="done">
-  <div class="ico">✅</div>
+  <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
   <h2>Got it, thank you!</h2>
   <p id="doneMsg">Your website details were sent. We'll look everything over and reach out within 1–2 business days to talk next steps.</p>
   <div id="payStep" style="display:none;margin:0 auto 26px;max-width:460px">
@@ -358,7 +358,7 @@
 <footer>
   <div class="wrap">
     <div>© <span id="yr"></span> Trecho Labs</div>
-    <div><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="index.html">Websites &amp; Domains</a> · <a href="drones.html">Drones</a></div>
+    <div><a href="index.html#search">Domains</a> · <a href="index.html#websites">Websites</a> · <a href="start.html">Start a site</a> · <a href="drones.html">Drones</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
   </div>
 </footer>
 
