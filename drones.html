@@ -346,7 +346,7 @@
     <div class="box">
       <h2>Help put affordable thermal in the field</h2>
       <p>Every bit gets us closer to the first production run.</p>
-      <a class="btn" id="donateBtn2" href="#">Donate now</a>
+      <a class="btn" id="donateBtn2" href="#support">Choose one-time or monthly</a>
     </div>
   </div>
 </section>
@@ -441,7 +441,7 @@ function donateLink(amount){
 }
 const ext = ' target="_blank" rel="noopener"';
 
-["donateBtn", "donateBtn2"].forEach(id => {
+["donateBtn"].forEach(id => {
   $(id).href = donateLink();
   if (DONATE_URL){ $(id).target = "_blank"; $(id).rel = "noopener"; }
 });
