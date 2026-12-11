@@ -90,6 +90,8 @@
 
   /* perks */
   .tier{display:flex;flex-direction:column}
+  #tiers{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .tier .btn{white-space:nowrap;padding-left:14px;padding-right:14px}
   .tier .amt{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:1.8rem;color:var(--accent);margin-bottom:4px}
   .tier ul{list-style:none;margin:12px 0 20px;color:var(--muted);font-size:.93rem;flex:1}
   .tier li{padding:4px 0}
@@ -373,6 +375,7 @@ const CONTACT_EMAIL = "trecholabs@gmail.com";
 
 // Stripe links for each supporter level: one-time and monthly
 const LEVEL_LINKS = {
+  5:   { once: "https://buy.stripe.com/9B6aEXdMsaNjcaHe2B5sA0f", monthly: "https://buy.stripe.com/eVq8wP8s8dZv4If4s15sA0g" },
   10:  { once: "https://buy.stripe.com/14AcN5fUA4oV1w34s15sA07", monthly: "https://buy.stripe.com/fZu7sL37OdZva2zbUt5sA0b" },
   20:  { once: "https://buy.stripe.com/5kQ4gzgYE3kRa2z9Ml5sA08", monthly: "https://buy.stripe.com/8x26oH6k008F0rZ1fP5sA0c" },
   50:  { once: "https://buy.stripe.com/aFa8wP23KaNj1w3cYx5sA09", monthly: "https://buy.stripe.com/5kQ00j37O1cJcaH5w55sA0d" },
@@ -392,7 +395,8 @@ const PHOTO_URL = "";  // put a photo file name or link here, e.g. "trey.jpg"
 
 // Supporter perks (each tier includes everything below it)
 const TIERS = [
-  { amount: 10,  name: "Supporter", perks: ["Build updates by email", "Our genuine thanks"] },
+  { amount: 5,   name: "Coffee",    perks: ["Our genuine thanks"] },
+  { amount: 10,  name: "Supporter", perks: ["Build updates by email"] },
   { amount: 20,  name: "Backer",    perks: ["Your name on the supporters wall"] },
   { amount: 50,  name: "Crew",      perks: ["Trecho Labs drone sticker, mailed to you"], popular: true },
   { amount: 100, name: "Founder",   perks: ["First chance to buy when drones go on sale", "Founder badge on the supporters wall"] }
@@ -462,7 +466,7 @@ function render(){
       <div class="amt">$${t.amount}${per}</div>
       <h3>${t.name}</h3>
       <ul>${t.perks.map(p => `<li>${p}</li>`).join("")}</ul>
-      <a class="btn${t.popular ? "" : " ghost"}" href="${donateLink(t.amount)}"${ext}>Give $${t.amount}${mo ? " a month" : ""}</a>
+      <a class="btn${t.popular ? "" : " ghost"}" href="${donateLink(t.amount)}"${ext}>Give $${t.amount}${mo ? "/mo" : ""}</a>
     </div>`).join("");
   document.querySelectorAll(".freq button").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.freq === freq)));
