@@ -52,8 +52,15 @@
   .stats{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:22px}
   .stats b{color:var(--text)}
   .amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
-  .amounts a{padding:10px 0;font-size:.95rem}
+  .amounts a{padding:10px 2px;font-size:.95rem;white-space:nowrap}
+  .amounts.mo a{font-size:.85rem}
   .goal .btn.full{width:100%}
+  /* one-time / monthly switch */
+  .freq{display:flex;gap:4px;padding:4px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;margin:0 0 12px}
+  .freq button{flex:1;font:inherit;font-size:.9rem;font-weight:600;padding:8px 14px;border:0;border-radius:99px;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .freq button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+  .freq.center{width:max-content;max-width:100%;margin:14px auto 0}
+  .per{font-size:.55em;font-weight:600;color:var(--muted);margin-left:2px}
   .fine{font-size:.78rem;color:var(--muted);margin-top:12px;text-align:center}
 
   section{padding:80px 0}
@@ -173,9 +180,13 @@
         <span><b id="pct">0%</b> funded</span>
         <span><b id="backers">0</b> supporters</span>
       </div>
+      <div class="freq" role="group" aria-label="How often to give">
+        <button type="button" data-freq="once" aria-pressed="true">One-time</button>
+        <button type="button" data-freq="monthly" aria-pressed="false">Monthly</button>
+      </div>
       <div class="amounts" id="amounts"></div>
       <a class="btn full" id="donateBtn" href="#">Donate any amount</a>
-      <div class="fine">You'll pick your exact amount on Stripe's secure checkout. Donations support development. They aren't a purchase or a preorder, and they aren't refunded.</div>
+      <div class="fine" id="donateFine"></div>
     </div>
   </div>
 </header>
@@ -223,7 +234,11 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Supporter perks</h2>
-      <p>Every level includes everything below it.</p>
+      <p>Every level includes everything below it. Give once, or every month.</p>
+      <div class="freq center" role="group" aria-label="How often to give">
+        <button type="button" data-freq="once" aria-pressed="true">One-time</button>
+        <button type="button" data-freq="monthly" aria-pressed="false">Monthly</button>
+      </div>
     </div>
     <div class="grid" id="tiers"></div>
   </div>
@@ -312,7 +327,11 @@
       </details>
       <details>
         <summary>How do I get my supporter perk?</summary>
-        <p>After you donate, you'll be contacted at the email you used to confirm the name for the supporters wall and, for the sticker level, a mailing address.</p>
+        <p>After you donate, you'll be contacted at the email you used to confirm the name for the supporters wall. Crew and Founder checkouts ask for a mailing address so we can send your sticker.</p>
+      </details>
+      <details>
+        <summary>Can I give monthly, and can I stop?</summary>
+        <p>Yes. Switch to Monthly on any supporter level and you'll be charged that amount each month. You can cancel anytime on the <a href="https://billing.stripe.com/p/login/9B628r6k01cJgqX7Ed5sA00" target="_blank" rel="noopener">manage my giving</a> page (sign in with the email you gave with), or email trecholabs@gmail.com, and it stops before the next charge.</p>
       </details>
       <details>
         <summary>Which batteries will it use?</summary>
@@ -351,6 +370,14 @@ const BACKERS = 0;     // number of supporters
 const DONATE_URL = "https://buy.stripe.com/9B628r6k01cJgqX7Ed5sA00";
 
 const CONTACT_EMAIL = "trecholabs@gmail.com";
+
+// Stripe links for each supporter level: one-time and monthly
+const LEVEL_LINKS = {
+  10:  { once: "https://buy.stripe.com/14AcN5fUA4oV1w34s15sA07", monthly: "https://buy.stripe.com/fZu7sL37OdZva2zbUt5sA0b" },
+  20:  { once: "https://buy.stripe.com/5kQ4gzgYE3kRa2z9Ml5sA08", monthly: "https://buy.stripe.com/8x26oH6k008F0rZ1fP5sA0c" },
+  50:  { once: "https://buy.stripe.com/aFa8wP23KaNj1w3cYx5sA09", monthly: "https://buy.stripe.com/5kQ00j37O1cJcaH5w55sA0d" },
+  100: { once: "https://buy.stripe.com/14AaEX6k05sZ1w38Ih5sA0a", monthly: "https://buy.stripe.com/3cIdR9aAgaNjgqXcYx5sA0e" }
+};
 
 // Quick-pick amounts shown on the donate card
 const AMOUNTS = [10, 20, 50, 100];
@@ -404,28 +431,45 @@ $("builderName").textContent = BUILDER_NAME;
 if (PHOTO_URL){ $("avatar").style.backgroundImage = `url("${PHOTO_URL}")`; }
 else { $("avatar").textContent = "TJ"; }
 
+let freq = "once"; // "once" or "monthly"
+
 function donateLink(amount){
+  if (amount && LEVEL_LINKS[amount]) return LEVEL_LINKS[amount][freq];
   if (DONATE_URL) return DONATE_URL;
   const subj = "Drone donation" + (amount ? " - $" + amount : "");
   return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subj);
 }
-const ext = DONATE_URL ? ' target="_blank" rel="noopener"' : "";
+const ext = ' target="_blank" rel="noopener"';
 
-$("amounts").innerHTML = AMOUNTS
-  .map(a => `<a class="btn ghost" href="${donateLink(a)}"${ext}>$${a}</a>`).join("");
 ["donateBtn", "donateBtn2"].forEach(id => {
   $(id).href = donateLink();
   if (DONATE_URL){ $(id).target = "_blank"; $(id).rel = "noopener"; }
 });
 
-$("tiers").innerHTML = TIERS.map(t => `
-  <div class="card tier${t.popular ? " pop" : ""}">
-    ${t.popular ? '<span class="badge">Most popular</span>' : ""}
-    <div class="amt">$${t.amount}</div>
-    <h3>${t.name}</h3>
-    <ul>${t.perks.map(p => `<li>${p}</li>`).join("")}</ul>
-    <a class="btn${t.popular ? "" : " ghost"}" href="${donateLink(t.amount)}"${ext}>Give $${t.amount}</a>
-  </div>`).join("");
+function render(){
+  const mo = freq === "monthly";
+  const per = mo ? '<span class="per">/mo</span>' : "";
+  $("amounts").classList.toggle("mo", mo);
+  $("amounts").innerHTML = AMOUNTS
+    .map(a => `<a class="btn ghost" href="${donateLink(a)}"${ext}>$${a}${mo ? "/mo" : ""}</a>`).join("");
+  $("donateBtn").style.display = mo ? "none" : "";
+  $("donateFine").textContent = mo
+    ? "Charged each month on Stripe's secure checkout. Cancel anytime. Donations support development. They aren't a purchase or a preorder, and they aren't refunded."
+    : "Pick a level above, or choose your own amount on Stripe's secure checkout. Donations support development. They aren't a purchase or a preorder, and they aren't refunded.";
+  $("tiers").innerHTML = TIERS.map(t => `
+    <div class="card tier${t.popular ? " pop" : ""}">
+      ${t.popular ? '<span class="badge">Most popular</span>' : ""}
+      <div class="amt">$${t.amount}${per}</div>
+      <h3>${t.name}</h3>
+      <ul>${t.perks.map(p => `<li>${p}</li>`).join("")}</ul>
+      <a class="btn${t.popular ? "" : " ghost"}" href="${donateLink(t.amount)}"${ext}>Give $${t.amount}${mo ? " a month" : ""}</a>
+    </div>`).join("");
+  document.querySelectorAll(".freq button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.freq === freq)));
+}
+document.querySelectorAll(".freq button").forEach(b =>
+  b.addEventListener("click", () => { freq = b.dataset.freq; render(); }));
+render();
 
 $("listBtn").href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Drone updates");
 </script>
