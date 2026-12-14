@@ -149,8 +149,16 @@
   .shot img{display:block;width:100%;height:auto}
   .work h3{font-size:clamp(1.5rem,3vw,2rem);margin:6px 0 12px}
   .work .lede{color:var(--muted);margin-bottom:18px}
-  .work-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}
-  @media(max-width:760px){.work-more{grid-template-columns:minmax(0,1fr);gap:48px}}
+  .rail-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:64px;padding-top:48px;border-top:1px solid var(--line)}
+  .rail-head h3{font-size:1.35rem;margin:0}
+  .rail-btns{display:flex;gap:8px}
+  .rail-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,opacity .2s}
+  .rail-btn svg{width:18px;height:18px}
+  .rail-btn:hover{border-color:var(--accent)}
+  .rail-btn:disabled{opacity:.35;cursor:default;border-color:var(--line)}
+  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/2.15);gap:40px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:24px 4px 20px;margin:0 -4px;scrollbar-width:thin}
+  .rail>.proj{scroll-snap-align:start;min-width:0}
+  @media(max-width:760px){.rail{grid-auto-columns:84%;gap:20px}}
   .proj h3{font-size:1.35rem;margin:22px 0 8px}
   .proj .lede{color:var(--muted);margin-bottom:14px}
   .proj .feats{margin-bottom:16px}
@@ -313,7 +321,14 @@
         <a class="btn ghost" href="https://birdhousewrestlingclub.com" target="_blank" rel="noopener">Visit the live site <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <div class="work-more">
+    <div class="rail-head">
+      <h3>More live sites</h3>
+      <div class="rail-btns">
+        <button type="button" class="rail-btn" id="railPrev" aria-label="Previous sites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="rail-btn" id="railNext" aria-label="Next sites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" role="region" aria-label="Live client websites, scroll sideways">
       <article class="proj">
         <a class="shot" href="https://averygillconstruction.com/" target="_blank" rel="noopener" aria-label="Visit averygillconstruction.com">
           <div class="chrome"><i></i><i></i><i></i><u>averygillconstruction.com</u></div>
@@ -333,6 +348,26 @@
         <p class="lede">A builder and carpenter in Southeast Georgia. A clean site built around free estimates, with a project gallery and a clear look at how Colby works.</p>
         <div class="feats"><span>Free estimate requests</span><span>Project gallery</span><span>How-we-work steps</span><span>Click-to-call</span></div>
         <a class="more" href="https://colbygillconstruction.com/" target="_blank" rel="noopener">Visit the live site <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="proj">
+        <a class="shot" href="https://taylorsextremeprowash.com/" target="_blank" rel="noopener" aria-label="Visit taylorsextremeprowash.com">
+          <div class="chrome"><i></i><i></i><i></i><u>taylorsextremeprowash.com</u></div>
+          <img src="img/taylors-prowash.jpg" width="800" height="506" loading="lazy" decoding="async" alt="Taylor's Extreme Prowash homepage: Wash it like it's brand new, with Taylor and his truck in front of a freshly washed house.">
+        </a>
+        <h3>Taylor's Extreme Prowash</h3>
+        <p class="lede">Pressure washing and Christmas lights across South Georgia. Customers pick their services and send a free estimate request in a few taps.</p>
+        <div class="feats"><span>Free estimate requests</span><span>Service picker</span><span>Results gallery</span><span>Click-to-call</span></div>
+        <a class="more" href="https://taylorsextremeprowash.com/" target="_blank" rel="noopener">Visit the live site <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="proj">
+        <a class="shot" href="https://andrewstephenslive.com/" target="_blank" rel="noopener" aria-label="Visit andrewstephenslive.com">
+          <div class="chrome"><i></i><i></i><i></i><u>andrewstephenslive.com</u></div>
+          <img src="img/andrew-stephens.jpg" width="800" height="506" loading="lazy" decoding="async" alt="Andrew Stephens Live homepage: Grow your page. Keep Jesus at the center, next to a phone showing one of his reels.">
+        </a>
+        <h3>Andrew Stephens Live</h3>
+        <p class="lede">A faith-based creator with over 300K followers. A landing page that turns his audience into sign-ups and applications for his creator coaching.</p>
+        <div class="feats"><span>Coaching applications</span><span>Free sign-ups</span><span>Reel preview</span><span>Social links</span></div>
+        <a class="more" href="https://andrewstephenslive.com/" target="_blank" rel="noopener">Visit the live site <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
   </div>
@@ -496,6 +531,18 @@ form.addEventListener("submit", async (e) => {
   results.innerHTML = list.map((d, i) => rowHTML(d, i === 0)).join("");
   await Promise.all(list.map(async d => fillRow(d, await checkDomain(d))));
 });
+
+// Recent work: sideways scroller
+(function(){
+  var r=document.getElementById('rail'),p=document.getElementById('railPrev'),n=document.getElementById('railNext');
+  if(!r) return;
+  function step(){var c=r.querySelector('.proj');return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(r).columnGap||0):r.clientWidth}
+  function upd(){p.disabled=r.scrollLeft<=8;n.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-8}
+  p.addEventListener('click',function(){r.scrollBy({left:-step()})});
+  n.addEventListener('click',function(){r.scrollBy({left:step()})});
+  r.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();r.scrollBy({left:step()})}if(e.key==='ArrowLeft'){e.preventDefault();r.scrollBy({left:-step()})}});
+  r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+})();
 </script>
 </body>
 </html>
