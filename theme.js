@@ -20,9 +20,9 @@
       if (links) { nav.replaceChild(right, links); right.appendChild(links); }
       else nav.appendChild(right);
       var cta = document.createElement("a");
-      cta.className = "btn nav-cta"; cta.href = "start.html"; cta.textContent = "Start";
+      cta.className = "btn nav-cta"; cta.href = "/start"; cta.textContent = "Start";
       cta.style.cssText = "padding:8px 16px;font-size:.9rem";
-      if (!/start\.html$/.test(location.pathname)) right.appendChild(cta);
+      if (!/\/start(\.html)?$/.test(location.pathname)) right.appendChild(cta);
       var b = document.createElement("button");
       b.className = "theme-btn"; b.type = "button";
       var paint = function(){
