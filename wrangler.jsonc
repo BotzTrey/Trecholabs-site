@@ -10,5 +10,7 @@
   // Start form emails: only allowed to send to the verified Trecho Labs address
   "send_email": [
     { "name": "REQUESTS", "destination_address": "trecholabs@gmail.com" }
-  ]
+  ],
+  // Cloudflare needs this block to build previews of branches; it may be empty
+  "previews": {}
 }
