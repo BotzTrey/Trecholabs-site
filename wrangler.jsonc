@@ -1,0 +1,14 @@
+{
+  "name": "trecholabs-site",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Start form emails: only allowed to send to the verified Trecho Labs address
+  "send_email": [
+    { "name": "REQUESTS", "destination_address": "trecholabs@gmail.com" }
+  ]
+}
