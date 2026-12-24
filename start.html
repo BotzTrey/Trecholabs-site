@@ -383,9 +383,8 @@
 
 const CONTACT_EMAIL = "trecholabs@gmail.com";
 
-// Answers are emailed to CONTACT_EMAIL through FormSubmit (free, no sign-up, same as the Birdhouse site).
-// The very first submission sends an "Activate form" email to CONTACT_EMAIL. Click it once and you're set.
-const USE_FORMSUBMIT = true;
+// Answers are emailed to our inbox by this site's own Cloudflare Worker (src/worker.js).
+const SEND_LIMIT_MS = 10000; // stop waiting after 10 seconds and offer email instead
 
 // Stripe checkouts. Each package link charges the build today and starts the monthly
 // plan with a 30-day free trial, so the first monthly charge comes 30 days later.
@@ -538,37 +537,31 @@ form.addEventListener("submit", async e => {
   const business = $("business").value.trim();
   const subject = "New website request: " + business;
 
-  if (USE_FORMSUBMIT){
-    const btn = $("submitBtn");
-    btn.disabled = true; btn.textContent = "Sending…";
-    try{
-      const payload = { _subject: subject, _template: "table", _captcha: "false", _replyto: $("email").value.trim() };
-      data.forEach(([k, v]) => payload[k] = v);
-      const r = await fetch("https://formsubmit.co/ajax/" + CONTACT_EMAIL, {
-        method:"POST", headers:{ "Content-Type":"application/json", Accept:"application/json" }, body: JSON.stringify(payload)
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "Send failed");
-      showDone();
-    }catch(err){
-      console.warn("Form send failed:", err && err.message);
-      btn.disabled = false; btn.textContent = "Send my website details";
-      const body = data.map(([k, v]) => k + ": " + v).join("\n\n");
-      const mail = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      $("err").innerHTML = "";
-      $("err").append("That didn't go through. ");
-      const a = document.createElement("a");
-      a.href = mail; a.textContent = "Send it by email instead";
-      a.style.cssText = "color:var(--accent);font-weight:600;text-decoration:underline";
-      $("err").append(a, " (your answers are already filled in).");
-    }
-    return;
+  const btn = $("submitBtn");
+  btn.disabled = true; btn.textContent = "Sending…";
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), SEND_LIMIT_MS);
+  try{
+    const r = await fetch("/api/start", {
+      method:"POST", headers:{ "Content-Type":"application/json", Accept:"application/json" },
+      body: JSON.stringify(Object.fromEntries(data)), signal: stop.signal
+    });
+    const j = await r.json();
+    if (!r.ok || j.ok !== true) throw new Error(j.error || "Send failed");
+    showDone();
+  }catch(err){
+    console.warn("Form send failed:", err && err.message);
+    btn.disabled = false; updatePaySummary(); // puts the button's own label back
+    const body = data.map(([k, v]) => k + ": " + v).join("\n\n");
+    const a = document.createElement("a");
+    a.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    a.textContent = "Send it by email instead";
+    a.style.cssText = "color:var(--accent);font-weight:600;text-decoration:underline";
+    $("err").textContent = stop.signal.aborted ? "We couldn't confirm that it went through. " : "That didn't go through. ";
+    $("err").append(a, " (your answers are already filled in).");
+  }finally{
+    clearTimeout(timer);
   }
-
-  // Fallback: open the customer's email app with every answer filled in
-  const body = data.map(([k, v]) => k + ": " + v).join("\n\n");
-  location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-  showDone("Your email app should have opened with everything filled in. Just hit send, and we'll reach out within 1–2 business days.");
 });
 </script>
 </body>
