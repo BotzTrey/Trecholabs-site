@@ -10,5 +10,8 @@
   // Start form emails: only allowed to send to the verified Trecho Labs address
   "send_email": [
     { "name": "REQUESTS", "destination_address": "trecholabs@gmail.com" }
-  ]
+  ],
+  // Cloudflare can only build previews of branches when this block exists.
+  // Previews don't inherit the settings above, so the email binding is repeated.
+  "previews": { "send_email": [ { "name": "REQUESTS", "destination_address": "trecholabs@gmail.com" } ] }
 }
